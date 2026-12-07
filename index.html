@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F5F7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>for YFL</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --navy:#16537E; --tint:#E9F1F6; --bg:#F4F5F7; --card:#FFFFFF;
+  --t1:#191F28; --t2:#4E5968; --t3:#8B95A1; --line:#E5E8EB; --good:#1FA971; --goodbg:#E8F7EF; --bad:#E8553E; --badbg:#FDEEEB;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg)}
+body{font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;color:var(--t1);-webkit-font-smoothing:antialiased}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+input,select{font:inherit}
+.app{max-width:430px;margin:0 auto;padding:12px 20px 104px;min-height:100vh}
+.app.noTab{padding-bottom:40px}
+.top{display:flex;justify-content:space-between;align-items:center;height:48px}
+.logo{font-size:19px;font-weight:800;letter-spacing:-0.3px;color:var(--navy)}
+.logo span{font-weight:500;color:var(--t3);margin-right:3px}
+.icon{width:24px;height:24px;color:var(--t2)}
+.back{display:flex;align-items:center;gap:2px;font-size:16px;font-weight:600;color:var(--t2);height:48px}
+.back svg{width:24px;height:24px}
+h1{font-size:24px;font-weight:700;line-height:1.38;letter-spacing:-0.5px;margin:14px 0 20px}
+h1 b{color:var(--navy)}
+.sub{font-size:15px;color:var(--t2);line-height:1.5;margin:-10px 0 22px}
+.card{background:var(--card);border-radius:20px;padding:20px;margin-bottom:12px}
+.label{font-size:14px;color:var(--t2);font-weight:600;margin-bottom:6px}
+.streak{display:flex;justify-content:space-between;align-items:center}
+.big{font-size:30px;font-weight:800;letter-spacing:-0.6px}
+.big small{font-size:17px;font-weight:600;color:var(--t2);margin-left:2px}
+.week{display:flex;gap:7px;margin-top:16px}
+.d{flex:1;text-align:center;font-size:12px;color:var(--t3)}
+.d i{display:block;width:30px;height:30px;border-radius:50%;margin:0 auto 6px;background:var(--bg)}
+.d.on i{background:var(--navy)}
+.d.on i::after{content:"";display:block;width:11px;height:6px;border:2.4px solid #fff;border-top:0;border-right:0;transform:translate(9px,10px) rotate(-45deg)}
+.d.today i{background:#fff;border:2.4px solid var(--navy)}
+.d.today.on i{background:var(--navy);border:0}
+.d.today{color:var(--navy);font-weight:700}
+.ring{position:relative;width:64px;height:64px}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:var(--navy)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:26px 2px 12px}
+.sec h2{font-size:19px;font-weight:700;letter-spacing:-0.3px}
+.sec a{font-size:14px;color:var(--t3);text-decoration:none;cursor:pointer}
+.task{display:flex;align-items:center;gap:14px;padding:14px 0;cursor:pointer}
+.task+.task{border-top:1px solid var(--line)}
+.ti{width:42px;height:42px;border-radius:14px;background:var(--tint);display:flex;align-items:center;justify-content:center;flex:none}
+.ti svg{width:22px;height:22px;color:var(--navy)}
+.task .tx{flex:1;min-width:0}
+.task .nm{font-size:16px;font-weight:600}
+.task .sb{font-size:13px;color:var(--t3);margin-top:3px}
+.bar{height:4px;border-radius:2px;background:var(--bg);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--navy);border-radius:2px;transition:width .3s}
+.btn{font-size:14px;font-weight:700;color:var(--navy);background:var(--tint);border-radius:10px;padding:8px 13px;white-space:nowrap}
+.done{font-size:14px;font-weight:700;color:var(--good);white-space:nowrap}
+.rank{display:flex;align-items:center;gap:12px;padding:10px 0}
+.rk{width:24px;font-size:16px;font-weight:800;color:var(--navy);text-align:center;flex:none}
+.av{width:36px;height:36px;border-radius:50%;background:var(--tint);color:var(--navy);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.rank .nm{flex:1;font-size:15px;font-weight:600}
+.rank .nm small{font-size:12px;color:var(--t3);font-weight:500;margin-left:5px}
+.rank .pt{font-size:15px;font-weight:700}
+.rank.me{background:var(--tint);border-radius:14px;padding:10px 12px;margin:6px -12px 0}
+.ev{display:flex;gap:14px;align-items:center;padding:10px 0}
+.date{width:46px;text-align:center;flex:none}
+.date b{display:block;font-size:20px;font-weight:800;letter-spacing:-0.4px}
+.date span{font-size:12px;color:var(--t3)}
+.ev .nm{font-size:15px;font-weight:600}
+.ev .sb{font-size:13px;color:var(--t3);margin-top:2px}
+.dday{margin-left:auto;font-size:13px;font-weight:700;color:var(--bad);background:var(--badbg);border-radius:8px;padding:5px 9px;white-space:nowrap}
+.dday.soft{color:var(--navy);background:var(--tint)}
+.tool{display:flex;align-items:center;gap:14px;background:var(--navy);color:#fff;border-radius:20px;padding:18px 20px;margin-top:12px;cursor:pointer}
+.tool .nm{font-size:16px;font-weight:700}
+.tool .sb{font-size:13px;opacity:.72;margin-top:3px}
+.tool svg{width:20px;height:20px;margin-left:auto;opacity:.8;flex:none}
+.tab{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 0 calc(14px + env(safe-area-inset-bottom))}
+.tab button{flex:1;max-width:86px;text-align:center;font-size:11px;color:var(--t3);font-weight:600}
+.tab svg{display:block;width:24px;height:24px;margin:0 auto 3px}
+.tab .on{color:var(--navy)}
+/* 공통 버튼 */
+.cta{display:block;width:100%;height:56px;border-radius:16px;background:var(--navy);color:#fff;font-size:17px;font-weight:700}
+.cta:disabled{background:#C9D6E0}
+.cta.ghost{background:var(--tint);color:var(--navy)}
+.ctaBox{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(rgba(244,245,247,0),var(--bg) 30%)}
+.ctaBox>div{max-width:390px;margin:0 auto;display:flex;gap:8px}
+/* 시작 */
+.field{margin-bottom:18px}
+.field label{display:block;font-size:14px;font-weight:600;color:var(--t2);margin-bottom:8px}
+.field input{width:100%;height:56px;border:0;border-radius:14px;background:#fff;padding:0 16px;font-size:17px;outline:none;color:var(--t1)}
+.field input:focus{box-shadow:0 0 0 2px var(--navy) inset}
+.seg{display:flex;background:#E8EBEE;border-radius:14px;padding:4px}
+.seg button{flex:1;height:44px;border-radius:11px;font-size:15px;font-weight:600;color:var(--t2)}
+.seg button.on{background:#fff;color:var(--t1);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.hint{font-size:13px;color:var(--t3);margin-top:8px;line-height:1.5}
+.hero{margin:40px 0 34px}
+.hero .mark{width:64px;height:64px;border-radius:20px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;margin-bottom:22px;letter-spacing:-0.5px}
+/* 퀴즈 */
+.qtop{display:flex;align-items:center;gap:12px;height:48px}
+.qtop .bar{flex:1;margin:0;height:6px;border-radius:3px}
+.qtop .cnt{font-size:14px;font-weight:700;color:var(--t2)}
+.qtag{display:inline-block;font-size:13px;font-weight:700;color:var(--navy);background:var(--tint);border-radius:8px;padding:5px 9px;margin:18px 0 12px}
+.qq{font-size:22px;font-weight:700;line-height:1.42;letter-spacing:-0.4px;margin-bottom:26px;word-break:keep-all}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px;text-align:left;font-size:16px;font-weight:600;border:2px solid transparent}
+.opt i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--bg);color:var(--t2);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.opt.right{border-color:var(--good);background:var(--goodbg)}
+.opt.right i{background:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong i{background:var(--bad);color:#fff}
+.opt.dim{opacity:.45}
+.ox{display:flex;gap:10px}
+.ox .opt{flex-direction:column;justify-content:center;height:130px;font-size:44px;font-weight:800;color:var(--t2)}
+.ox .opt.right{color:var(--good)} .ox .opt.wrong{color:var(--bad)}
+.exp{background:#fff;border-radius:16px;padding:18px;margin-top:6px}
+.exp h3{font-size:16px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.exp h3.ok{color:var(--good)} .exp h3.no{color:var(--bad)}
+.exp p{font-size:15px;line-height:1.6;color:var(--t2);word-break:keep-all}
+.result{text-align:center;padding-top:40px}
+.result .score{font-size:56px;font-weight:800;letter-spacing:-1.5px;color:var(--navy);margin:10px 0 4px}
+.result .score small{font-size:24px;color:var(--t3);font-weight:700}
+.result .msg{font-size:22px;font-weight:700;letter-spacing:-0.4px;margin-top:6px}
+.result .msg2{font-size:15px;color:var(--t2);margin-top:8px}
+.stat3{display:flex;margin-top:28px}
+.stat3>div{flex:1;text-align:center}
+.stat3>div+div{border-left:1px solid var(--line)}
+.stat3 b{display:block;font-size:22px;font-weight:800;letter-spacing:-0.4px}
+.stat3 span{font-size:13px;color:var(--t3)}
+.review{display:flex;gap:12px;align-items:flex-start;padding:12px 0;text-align:left}
+.review+.review{border-top:1px solid var(--line)}
+.dot{width:22px;height:22px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;margin-top:1px}
+.dot.ok{background:var(--good)} .dot.no{background:var(--bad)}
+.review p{font-size:14px;line-height:1.5;color:var(--t2)}
+/* 랭킹 */
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:8px 0 6px}
+.pd{flex:1;text-align:center}
+.pd .av{width:52px;height:52px;font-size:19px;margin:0 auto 8px}
+.pd.p1 .av{width:64px;height:64px;font-size:23px;background:var(--navy);color:#fff}
+.pd .nm{font-size:14px;font-weight:700}
+.pd .pt{font-size:13px;color:var(--t3);margin-top:2px}
+.pd .blk{margin-top:10px;border-radius:14px 14px 0 0;background:var(--tint);color:var(--navy);font-size:20px;font-weight:800;display:flex;align-items:flex-start;justify-content:center;padding-top:10px}
+.pd.p1 .blk{background:var(--navy);color:#fff}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--t2)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--good)}
+.move{font-size:12px;font-weight:700;width:30px;text-align:right}
+.move.up{color:var(--bad)} .move.dn{color:#3182F6} .move.eq{color:var(--t3)}
+/* 캘린더 */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px;text-align:center}
+.cal .wd{font-size:12px;color:var(--t3);font-weight:600;padding-bottom:8px}
+.cal .c{height:44px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6px;font-size:15px;font-weight:600;cursor:pointer;border-radius:12px}
+.cal .c.out{color:#C5CBD1}
+.cal .c.sun{color:var(--bad)}
+.cal .c u{text-decoration:none;width:32px;height:28px;line-height:28px;border-radius:50%;display:block}
+.cal .c.today u{background:var(--navy);color:#fff;border-radius:10px}
+.cal .c.sel{background:var(--tint)}
+.cal .c s{display:flex;gap:3px;margin-top:2px;height:5px}
+.cal .c s em{width:5px;height:5px;border-radius:50%;background:var(--navy)}
+.cal .c s em.k2{background:var(--bad)} .cal .c s em.k3{background:var(--good)}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.mhead b{font-size:19px;font-weight:700}
+.mhead button{width:32px;height:32px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center}
+.mhead svg{width:18px;height:18px;color:var(--t2)}
+.legend{display:flex;gap:14px;margin-top:14px;font-size:12px;color:var(--t2)}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:7px;height:7px;border-radius:50%;background:var(--navy)}
+.kind{font-size:12px;font-weight:700;border-radius:6px;padding:3px 7px;margin-left:auto;white-space:nowrap}
+/* 진로 */
+.job{cursor:pointer}
+.job .hd{display:flex;align-items:center;gap:14px}
+.job .hd .tx{flex:1}
+.job .nm{font-size:17px;font-weight:700}
+.job .sb{font-size:13px;color:var(--t3);margin-top:3px}
+.job .chev{width:20px;height:20px;color:var(--t3);transition:transform .2s;flex:none}
+.job.open .chev{transform:rotate(180deg)}
+.job .body{display:none;margin-top:16px}
+.job.open .body{display:block}
+.kv{padding:12px 0}
+.kv+.kv{border-top:1px solid var(--line)}
+.kv b{display:block;font-size:13px;color:var(--navy);font-weight:700;margin-bottom:5px}
+.kv p{font-size:15px;line-height:1.6;color:var(--t2);word-break:keep-all}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.chips span{font-size:13px;font-weight:600;background:var(--bg);color:var(--t2);border-radius:8px;padding:5px 9px}
+/* 피드백 */
+.rec{display:flex;align-items:center;gap:14px}
+.rec .mic{width:52px;height:52px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;flex:none}
+.rec .mic svg{width:24px;height:24px;color:#fff}
+.wave{display:flex;align-items:center;gap:3px;height:28px;margin-top:10px}
+.wave i{width:3px;border-radius:2px;background:#B9CBD8}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:3px 7px;margin-bottom:10px}
+.pill.g{background:var(--goodbg);color:var(--good)}
+.pill.r{background:var(--badbg);color:var(--bad)}
+.pill.n{background:var(--tint);color:var(--navy)}
+.note li{font-size:15px;line-height:1.6;color:var(--t2);margin-left:18px;word-break:keep-all}
+.note li+li{margin-top:6px}
+.note li b{color:var(--t1)}
+.meter{display:flex;align-items:center;gap:10px;margin-top:10px}
+.meter span{font-size:13px;color:var(--t2);width:64px;flex:none}
+.meter .bar{flex:1;margin:0;height:8px;border-radius:4px}
+.meter em{font-style:normal;font-size:13px;font-weight:700;width:28px;text-align:right}
+/* 뉴스/용어 */
+.news h3{font-size:17px;font-weight:700;line-height:1.45;letter-spacing:-0.3px;word-break:keep-all}
+.news .src{font-size:12px;color:var(--t3);margin:6px 0 12px}
+.news li{font-size:15px;line-height:1.6;color:var(--t2);margin-left:18px;word-break:keep-all}
+.news li+li{margin-top:4px}
+.term .en{font-size:28px;font-weight:800;letter-spacing:-0.6px;color:var(--navy)}
+.term .ko{font-size:15px;color:var(--t2);margin-top:4px}
+.formula{background:var(--bg);border-radius:14px;padding:16px;text-align:center;font-size:18px;font-weight:700;margin:18px 0}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);background:rgba(25,31,40,.92);color:#fff;font-size:14px;font-weight:600;border-radius:12px;padding:12px 18px;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.fade{animation:fd .22s ease}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="toast" id="toast"></div>
+<script>
+/* ---------- 아이콘 ---------- */
+const I={
+ bell:'<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+ book:'<path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2Z"/><path d="M8 7h6M8 11h6"/>',
+ news:'<path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+ list:'<path d="M3 6h18M3 12h12M3 18h8"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/>',
+ bag:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ chev:'<path d="M9 6l6 6-6 6"/>', down:'<path d="M6 9l6 6 6-6"/>', left:'<path d="M15 6l-6 6 6 6"/>',
+ trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ home:'<path d="M12 3 3 10v10a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1V10z"/>'
+};
+const sv=(k,cls='',w=2)=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+
+/* ---------- 콘텐츠 (시연판 예시) ---------- */
+const QUIZ={
+ sisa:{title:'시사 퀴즈',sub:'이번 주 학회 시사',items:[
+  {type:'mc',tag:'8주차 · L을 가져가',q:'TPG가 약 1조 3,000억 원에 지분 61.18%를 인수하기로 한 회사는?',o:['롯데카드','롯데렌탈','롯데손해보험','롯데리츠'],a:1,e:'TPG는 호텔롯데와 부산롯데호텔이 보유한 롯데렌탈 지분 61.18%를 사는 주식매매계약(SPA)을 맺었습니다. 롯데그룹은 이 거래로 유동성을 확보하고 재무구조 개선을 추진합니다.'},
+  {type:'ox',tag:'8주차 · 이지스, 아자스',q:'이지스자산운용은 뉴욕 오피스 메자닌 대출 5건에서 올해 약 1조 1,500억 원을 회수했다.',a:0,e:'O. 미국 오피스 CMBS 연체율이 12.33%까지 오른 상황에서도 2016~2021년에 내준 메자닌 대출 5건을 회수했습니다.'},
+  {type:'mc',tag:'8주차 · 권태기 온 미국의 30년',q:'미국 재무부가 분기 국채발행계획(QRA)에서 향후 증액을 집중하겠다고 밝힌 만기 구간은?',o:['1년 미만 T-Bills','2~10년물','20년물','30년물'],a:1,e:'20, 30년물 비중은 줄이고 2~10년물 중심으로 증액하는 방향입니다. 20년물은 유동성이 부족하고 30년물은 시장이 흡수할 금리위험이 크다는 판단입니다.'},
+  {type:'mc',tag:'8주차 · 그런 일은 절대로 없을거라',q:'삼성화재가 KKR, 한국투자공사(KIC)와 함께 인수하기로 한 영국 보험사는?',o:['Hiscox','Beazley','Canopius','Aviva'],a:2,e:'특종보험, 재보험사 캐노피우스(Canopius)의 지주회사 Fortuna Topco 잔여 지분 약 60%를 함께 인수하는 거래입니다.'},
+  {type:'mc',tag:'8주차 · 기관은 어떻게 시장을 움직이는가',q:'국민연금 기금 적립금이 6월 말에서 7월 말 사이 줄어든 규모는?',o:['약 18조 원','약 181조 원','약 543조 원','약 1,684조 원'],a:1,e:'1,865조 원에서 1,684조 원으로 약 181조 원(9.7%) 줄었습니다. 감소분 대부분은 국내주식 평가액 하락입니다.'}
+ ]},
+ tech:{title:'Tech 퀴즈',sub:'밸류에이션 기초',items:[
+  {type:'mc',tag:'밸류에이션',q:'기업가치(EV)를 구하는 식으로 맞는 것은?',o:['시가총액 + 순차입금','시가총액 − 순차입금','자본총계 + 부채총계','영업이익 × PER'],a:0,e:'EV = 시가총액 + 순차입금(총차입금 − 현금성자산). 주주와 채권자 모두에게 귀속되는 영업가치를 뜻합니다.'},
+  {type:'mc',tag:'멀티플',q:'주가 50,000원, 주당순이익(EPS) 5,000원인 회사의 PER은?',o:['5배','10배','25배','50배'],a:1,e:'PER = 주가 ÷ EPS = 50,000 ÷ 5,000 = 10배.'},
+  {type:'ox',tag:'DCF',q:'다른 조건이 같다면 WACC가 높아질수록 DCF 기업가치는 커진다.',a:1,e:'X. WACC는 할인율입니다. 할인율이 높아지면 미래 현금흐름의 현재가치가 줄어 기업가치는 작아집니다.'},
+  {type:'mc',tag:'대체투자',q:'연간 NOI 50억 원, 매입가 1,000억 원인 오피스의 Cap Rate는?',o:['2%','5%','10%','20%'],a:1,e:'Cap Rate = NOI ÷ 자산가격 = 50 ÷ 1,000 = 5%.'},
+  {type:'mc',tag:'재무제표',q:'EBITDA를 구하는 방법으로 가장 가까운 것은?',o:['당기순이익 + 법인세','영업이익 + 감가상각비','매출액 − 매출원가','영업활동현금흐름 − CAPEX'],a:1,e:'EBITDA ≒ 영업이익 + 유무형자산 감가상각비. 현금이 나가지 않는 비용을 더해 영업 현금창출력을 봅니다.'}
+ ]}
+};
+const NEWS=[
+ {t:'TPG, 롯데렌탈 지분 61.18% 1조 3,000억 원에 인수',s:'매일경제',p:['호텔롯데, 부산롯데호텔 보유 지분 매각 SPA 체결','롯데그룹 유동성 확보와 재무구조 개선 목적','앞서 어피니티의 인수 추진은 무산']},
+ {t:'이지스운용, 뉴욕 오피스 메자닌 대출 1조 1,500억 원 회수',s:'뉴스톱',p:['2016~2021년 실행한 메자닌 대출 5건 회수','미국 오피스 CMBS 연체율 12.33%, 역대 최고치 근접','같은 시기 국내 기관의 해외 오피스 반값 처분과 대비']},
+ {t:'삼성화재, KKR, KIC와 영국 캐노피우스 인수',s:'한국경제',p:['지주회사 Fortuna Topco 잔여 지분 약 60% 인수','거래 규모 약 3조 원','국내 보험사의 해외 특종보험, 재보험 진출']}
+];
+const JOBS=[
+ {k:'ECM, M&A',d:'IB 본부의 대표 두 부서',c:['재무모델링','장표 작성','체력'],
+  w:'ECM은 IPO, 유상증자, 블록딜을 주관합니다. M&A는 매각, 인수 자문으로 밸류에이션, 실사 관리, 협상 지원을 맡습니다.',
+  t:'외국계 IB 서머 인턴은 보통 전년 가을부터 공고. 국내 증권사는 하반기 공채와 인턴 연계.',
+  r:'학회 딜 분석 경험 → 서머 인턴 → 리턴 오퍼가 가장 일반적인 경로.'},
+ {k:'S&T',d:'Sales & Trading, 시장의 최전선',c:['시장 감각','빠른 숫자','스트레스 내성'],
+  w:'세일즈는 기관 고객에게 채권, 외환, 파생상품을 제안합니다. 트레이딩은 호가를 내고 포지션과 리스크를 관리합니다.',
+  t:'IB와 같은 서머 인턴 일정. 데스크별 로테이션 후 배치.',
+  r:'매크로, 금리 흐름을 매일 설명할 수 있어야 함. 시사 학습이 그대로 면접 재료.'},
+ {k:'PE',d:'사모펀드, 회사를 사서 키운 뒤 매각',c:['투자 판단','LBO 모델','산업 이해'],
+  w:'바이아웃 대상을 발굴하고 인수 구조를 짠 뒤, 보유 기간 동안 가치를 올려 엑싯합니다.',
+  t:'신입 채용은 드물고 수시. 대부분 경력직 중심.',
+  r:'IB, 컨설팅에서 2~3년 경험 후 이직하는 경로가 일반적.'},
+ {k:'대체투자',d:'부동산, 인프라, 실물자산 투자',c:['현금흐름 모델','Cap Rate','대출 구조'],
+  w:'오피스, 호텔, 물류센터, 인프라 같은 실물자산에 지분이나 대출로 투자하고 운용합니다.',
+  t:'자산운용사, 증권사 대체투자 부서, 연기금별로 수시와 공채 혼재.',
+  r:'학회 대체투자 IM 작성 경험이 곧 실무 축소판. 자산 하나를 끝까지 분석해볼 것.'}
+];
+/* 캘린더 예시 일정: k1 세션, k2 마감, k3 행사 */
+const EVENTS=[
+ ['2026-12-03','k1','정기 세션','19:00 · 8주차 시사 발표'],
+ ['2026-12-10','k1','정기 세션','19:00 · 액팅피치 발표'],
+ ['2026-12-11','k2','시사 원고 업로드 마감','18:00 · 학회 카페'],
+ ['2026-12-12','k3','차기 회장단 선거','14:00 · 공약 발표'],
+ ['2026-12-17','k1','정기 세션','19:00 · 기말 IM 발표'],
+ ['2026-12-18','k2','IM 최종본 제출','23:59 · 조장 취합'],
+ ['2026-12-23','k3','종강 총회','18:30 · 30기 전체'],
+ ['2027-01-07','k1','방학 스터디 시작','19:00 · 모델링 기초']
+];
+const KCOL={k1:['세션','var(--navy)','var(--tint)'],k2:['마감','var(--bad)','var(--badbg)'],k3:['행사','var(--good)','var(--goodbg)']};
+/* 랭킹 예시 인원 (가상 이름) */
+const PEOPLE=[
+ ['김지원','30기',1240,180,1],['박서준','30기',1180,150,0],['이하은','30기',1105,170,2],['정민재','30기',1060,120,-1],
+ ['최윤서','30기',1010,90,0],['한도윤','30기',965,140,1],['오세린','30기',880,60,-2],['강태오','30기',845,100,0],
+ ['몽블랑','29기 엑싯',810,40,0],['바닐라라떼','28기 엑싯',760,20,-1],['윤채원','30기',720,80,1],['서지호','30기',690,50,0]
+];
+
+/* ---------- 상태 ---------- */
+const KEY='forYFL.v1';
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const today=new Date(); today.setHours(0,0,0,0);
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const T=ymd(today);
+const qs=new URLSearchParams(location.search);
+if(qs.get('demo')){ // 시연용 예시 계정
+  const days=[];for(let i=1;i<=11;i++){const d=new Date(today);d.setDate(d.getDate()-i);days.push(ymd(d))}
+  S={name:'연세',gen:'30기',exit:false,base:900,days,done:{[T]:{term:1,job:1}},score:{[T]:20},quiz:{}};
+}
+if(!S)S=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const dayDone=()=>S.done[T]||(S.done[T]={});
+const pts=()=>Object.values(S.score).reduce((a,b)=>a+b,0)+(S.base||0);
+const todayPts=()=>S.score[T]||0;
+const streak=()=>{let n=0;const d=new Date(today);const set=new Set(S.days);if(Object.keys(dayDone()).length)set.add(T);
+ if(!set.has(T))d.setDate(d.getDate()-1);while(set.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n};
+const ROUTINE=[['sisa','시사 퀴즈','book'],['news','오늘의 뉴스','news'],['tech','Tech 퀴즈','list'],['term','금융 용어','clock'],['job','직무 카드','bag']];
+
+/* ---------- 라우터 ---------- */
+const root=document.getElementById('root');
+function go(h){location.hash=h}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)}
+function tabbar(cur){
+ const tabs=[['home','홈','home'],['learn','학습','book'],['rank','랭킹','trophy'],['cal','캘린더','cal'],['career','진로','bag']];
+ return `<nav class="tab">${tabs.map(([h,n,ic])=>`<button class="${cur===h?'on':''}" onclick="go('${h}')">${ic==='home'?`<svg viewBox="0 0 24 24" fill="currentColor">${I.home}</svg>`:sv(ic)}${n}</button>`).join('')}</nav>`;
+}
+const backBar=(to,txt='')=>`<button class="back" onclick="${to?`go('${to}')`:'history.back()'}">${sv('left')}${txt}</button>`;
+function render(){
+ const [r,a1]=location.hash.slice(1).split('/');
+ if(!S&&r!=='start'){go('start');return}
+ const V={start,home,learn,quiz:()=>quiz(a1),rank,cal,career,feedback,news,term}[r]||home;
+ window.scrollTo(0,0);V();root.firstElementChild&&root.firstElementChild.classList.add('fade');
+}
+window.addEventListener('hashchange',render);
+
+/* ---------- 1. 시작 ---------- */
+function start(){
+ let exit=false;
+ root.innerHTML=`<div class="app noTab">
+  <div class="hero"><div class="mark">YFL</div>
+  <h1 style="margin:0 0 10px">매일 10분,<br><b>YFL</b>답게 공부해요</h1>
+  <div class="sub" style="margin:0">시사, Tech, 진로까지 학회 공부를 한 곳에서</div></div>
+  <div class="field"><label>기수</label><div class="seg" id="seg"><button class="on" data-x="0">활동 기수</button><button data-x="1">엑싯 기수</button></div></div>
+  <div class="field" id="genF"><label>몇 기인가요</label><input id="gen" inputmode="numeric" placeholder="예: 30" maxlength="2"></div>
+  <div class="field"><label id="nmL">이름</label><input id="nm" placeholder="랭킹에 표시돼요" maxlength="10"><div class="hint" id="nmH">활동 기수는 실명으로 랭킹에 올라가요</div></div>
+  </div>
+  <div class="ctaBox"><div><button class="cta" id="go" disabled>시작하기</button></div></div>`;
+ const nm=root.querySelector('#nm'),gen=root.querySelector('#gen'),b=root.querySelector('#go');
+ const chk=()=>b.disabled=!(nm.value.trim()&&/^\d{1,2}$/.test(gen.value));
+ nm.oninput=chk;gen.oninput=chk;
+ root.querySelectorAll('#seg button').forEach(x=>x.onclick=()=>{
+  root.querySelectorAll('#seg button').forEach(y=>y.classList.remove('on'));x.classList.add('on');exit=x.dataset.x==='1';
+  root.querySelector('#nmL').textContent=exit?'닉네임':'이름';
+  root.querySelector('#nmH').textContent=exit?'엑싯 기수는 닉네임으로 랭킹에 올라가요':'활동 기수는 실명으로 랭킹에 올라가요';});
+ b.onclick=()=>{S={name:nm.value.trim(),gen:gen.value+'기',exit,base:0,days:[],done:{},score:{},quiz:{}};save();go('home')};
+}
+
+/* ---------- 2. 홈 ---------- */
+function home(){
+ const dd=dayDone(),n=ROUTINE.filter(r=>dd[r[0]]).length,left=5-n,pct=n*20;
+ const wk=['일','월','화','수','목','금','토'];const mon=new Date(today);mon.setDate(today.getDate()-((today.getDay()+6)%7));
+ const set=new Set(S.days);if(n)set.add(T);
+ let week='';for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);const k=ymd(d);
+  week+=`<div class="d ${set.has(k)?'on':''} ${k===T?'today':''}"><i></i>${wk[d.getDay()]}</div>`}
+ const C=169.6;
+ const btnFor=(id)=>{if(dd[id])return'<div class="done">완료</div>';
+  if(id==='sisa'||id==='tech'){const p=S.quiz[id+T];return`<div class="btn">${p&&p.i>0?'이어 풀기':'시작'}</div>`}
+  return`<div class="btn">${id==='news'?'읽기':'보기'}</div>`};
+ const subFor={sisa:'이번 주 학회 시사 · 5문제',news:'회장단 선별 3건 · 3분',tech:'밸류에이션 기초 · 5문제',term:'Cap Rate',job:'ECM은 무슨 일을 할까'};
+ const route={sisa:'quiz/sisa',tech:'quiz/tech',news:'news',term:'term',job:'career'};
+ const rows=ranked('total');const meI=rows.findIndex(r=>r.me);
+ const upc=EVENTS.filter(e=>e[0]>=T).slice(0,2);
+ root.innerHTML=`<div class="app">
+  <div class="top"><div class="logo"><span>for</span>YFL</div>${sv('bell','icon')}</div>
+  <h1>${S.name}님,<br>${left?`오늘 루틴 <b>${left}개</b> 남았어요`:'오늘 루틴을 <b>모두</b> 끝냈어요'}</h1>
+  <div class="card"><div class="streak"><div><div class="label">연속 학습</div><div class="big">${streak()}<small>일째</small></div></div>
+   <div class="ring"><svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="27" fill="none" stroke="#E9F1F6" stroke-width="7"/><circle cx="32" cy="32" r="27" fill="none" stroke="#16537E" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}" transform="rotate(-90 32 32)"/></svg><b>${pct}%</b></div></div>
+   <div class="week">${week}</div></div>
+  <div class="sec"><h2>오늘의 루틴</h2><a>${n} / 5 완료</a></div>
+  <div class="card" style="padding:6px 20px">${ROUTINE.map(([id,nm,ic])=>{const p=S.quiz[id+T];const bar=(id==='sisa'||id==='tech')&&p&&!dd[id]?`<div class="bar"><i style="width:${p.i*20}%"></i></div>`:'';
+   return`<div class="task" onclick="go('${route[id]}')"><div class="ti">${sv(ic)}</div><div class="tx"><div class="nm">${nm}</div><div class="sb">${subFor[id]}</div>${bar}</div>${btnFor(id)}</div>`}).join('')}</div>
+  <div class="sec"><h2>이번 주 랭킹</h2><a onclick="go('rank')">전체 보기 ›</a></div>
+  <div class="card" style="padding:12px 20px">${rows.slice(0,3).map(rowHTML).join('')}${meI>2?rowHTML(rows[meI]):''}</div>
+  <div class="sec"><h2>다가오는 일정</h2><a onclick="go('cal')">캘린더 ›</a></div>
+  <div class="card" style="padding:10px 20px">${upc.map(evHTML).join('')||'<div class="ev"><div class="sb">예정된 일정이 없어요</div></div>'}</div>
+  <div class="tool" onclick="go('feedback')"><div><div class="nm">액팅피치 피드백 노트</div><div class="sb">발표 녹음을 AI가 정리하고 다음 공부를 추천</div></div>${sv('chev','',2.2)}</div>
+  <div class="tool" style="background:#fff;color:var(--t1)" onclick="toast('AI 기업분석 툴은 곧 연결돼요')"><div><div class="nm">AI 기업분석 툴</div><div class="sb" style="color:var(--t3);opacity:1">공시 리서치부터 재무모델까지</div></div>${sv('chev','',2.2)}</div>
+ </div>${tabbar('home')}`;
+}
+function evHTML(e){const d=new Date(e[0]+'T00:00:00');const diff=Math.round((d-today)/864e5);const wk='일월화수목금토'[d.getDay()];
+ const dd=diff===0?'<div class="dday">오늘</div>':diff<=3?`<div class="dday">D-${diff}</div>`:`<div class="dday soft">D-${diff}</div>`;
+ return`<div class="ev"><div class="date"><b>${d.getDate()}</b><span>${wk}</span></div><div><div class="nm">${e[2]}</div><div class="sb">${e[3]}</div></div>${diff>=0?dd:''}</div>`}
+
+/* ---------- 학습 허브 ---------- */
+function learn(){
+ const dd=dayDone();
+ const item=(id,ic,nm,sb,to)=>`<div class="task" onclick="go('${to}')"><div class="ti">${sv(ic)}</div><div class="tx"><div class="nm">${nm}</div><div class="sb">${sb}</div></div>${dd[id]?'<div class="done">완료</div>':sv('chev','icon')}</div>`;
+ root.innerHTML=`<div class="app">
+  <div class="top"><div class="logo"><span>for</span>YFL</div>${sv('bell','icon')}</div>
+  <h1>오늘은 무엇을<br>공부할까요</h1>
+  <div class="sec" style="margin-top:4px"><h2>퀴즈</h2></div>
+  <div class="card" style="padding:6px 20px">${item('sisa','book','시사 퀴즈','이번 주 학회 시사 · 5문제','quiz/sisa')}${item('tech','list','Tech 퀴즈','밸류에이션 기초 · 5문제','quiz/tech')}</div>
+  <div class="sec"><h2>읽을거리</h2></div>
+  <div class="card" style="padding:6px 20px">${item('news','news','오늘의 뉴스','회장단 선별 3건 · 3분','news')}${item('term','clock','금융 용어','Cap Rate','term')}${item('job','bag','직무 카드','4개 직무 맛보기','career')}</div>
+  <div class="sec"><h2>발표 피드백</h2></div>
+  <div class="card" style="padding:6px 20px">${item('fb','mic','액팅피치 피드백 노트','녹음 → AI 요약 → 추가 학습','feedback')}</div>
+ </div>${tabbar('learn')}`;
+}
+
+/* ---------- 3. 퀴즈 ---------- */
+function quiz(id){
+ const Q=QUIZ[id];if(!Q){go('learn');return}
+ const k=id+T;let st=S.quiz[k]||(S.quiz[k]={i:0,ans:[]});
+ if(st.i>=Q.items.length)return quizResult(id);
+ const it=Q.items[st.i];let picked=null;
+ const pick=qs.get('pick');
+ const draw=()=>{
+  const n=Q.items.length;const answered=picked!==null;
+  const cls=j=>!answered?'':j===it.a?'right':j===picked?'wrong':'dim';
+  const opts=it.type==='ox'
+   ?`<div class="ox">${['O','X'].map((t,j)=>`<button class="opt ${cls(j)}" data-j="${j}">${t}</button>`).join('')}</div>`
+   :it.o.map((t,j)=>`<button class="opt ${cls(j)}" data-j="${j}"><i>${j+1}</i>${t}</button>`).join('');
+  const ok=picked===it.a;
+  root.innerHTML=`<div class="app noTab">
+   <div class="qtop"><button onclick="go('home')" style="display:flex">${sv('left','icon')}</button><div class="bar"><i style="width:${(st.i+(answered?1:0))/n*100}%"></i></div><div class="cnt">${st.i+1}/${n}</div></div>
+   <div class="qtag">${it.tag}</div>
+   <div class="qq">${it.q}</div>
+   ${opts}
+   ${answered?`<div class="exp fade"><h3 class="${ok?'ok':'no'}">${ok?'정답이에요 +10점':'아쉬워요, 정답은 '+(it.type==='ox'?['O','X'][it.a]:(it.a+1)+'번')}</h3><p>${it.e}</p></div><div style="height:90px"></div>`:''}
+  </div>${answered?`<div class="ctaBox"><div><button class="cta" id="nx">${st.i+1<n?'다음 문제':'결과 보기'}</button></div></div>`:''}`;
+  root.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(picked!==null)return;picked=+b.dataset.j;
+   st.ans[st.i]=picked;if(picked===it.a)S.score[T]=(S.score[T]||0)+10;save();draw()});
+  const nx=root.querySelector('#nx');if(nx)nx.onclick=()=>{st.i++;save();quiz(id)};
+ };
+ if(pick!==null&&st.i===0&&!st.ans.length){picked=+pick}
+ draw();
+}
+function quizResult(id){
+ const Q=QUIZ[id],st=S.quiz[id+T];const n=Q.items.length;const c=Q.items.filter((it,j)=>st.ans[j]===it.a).length;
+ const dd=dayDone();if(!dd[id]){dd[id]=1;save()}
+ const rows=ranked('today');const me=rows.findIndex(r=>r.me)+1;
+ root.innerHTML=`<div class="app noTab"><div class="result">
+  <div class="label">${Q.title} 결과</div>
+  <div class="score">${c}<small> / ${n}</small></div>
+  <div class="msg">${c===n?'완벽해요':c>=3?'좋아요, 거의 다 왔어요':'해설로 한 번 더 정리해요'}</div>
+  <div class="msg2">오늘의 랭킹 ${me}위로 올라갔어요</div>
+  <div class="card stat3" style="margin-top:28px;padding:18px 0"><div><b>+${c*10}</b><span>획득 점수</span></div><div><b>${streak()}일</b><span>연속 학습</span></div><div><b>${me}위</b><span>오늘 순위</span></div></div>
+ </div>
+ <div class="sec"><h2>문제 다시 보기</h2></div>
+ <div class="card" style="padding:6px 20px">${Q.items.map((it,j)=>{const ok=st.ans[j]===it.a;return`<div class="review"><div class="dot ${ok?'ok':'no'}">${ok?'O':'X'}</div><p>${it.q}</p></div>`}).join('')}</div>
+ <div style="height:90px"></div></div>
+ <div class="ctaBox"><div><button class="cta ghost" onclick="go('home')">홈으로</button><button class="cta" onclick="go('rank')">랭킹 보기</button></div></div>`;
+}
+
+/* ---------- 4. 랭킹 ---------- */
+function ranked(mode){
+ const me={nm:S.name,g:S.exit?S.gen+' 엑싯':S.gen,p:mode==='today'?todayPts():pts(),mv:0,me:1};
+ const arr=PEOPLE.map(([nm,g,tot,td,mv])=>({nm,g,p:mode==='today'?td:tot,mv}));arr.push(me);
+ arr.sort((a,b)=>b.p-a.p||(b.me?1:0)-(a.me?1:0));arr.forEach((r,i)=>r.rank=i+1);return arr;
+}
+function rowHTML(r){const i=r._i;return`<div class="rank ${r.me?'me':''}"><div class="rk">${r.rank}</div><div class="av">${r.nm[0]}</div><div class="nm">${r.nm}<small>${r.g}</small></div><div class="pt">${r.p.toLocaleString()}</div></div>`}
+let rankMode='total';
+function rank(){
+ const rows=ranked(rankMode);rows.forEach((r,i)=>r.rank=i+1);
+ const top=rows.slice(0,3);const meI=rows.findIndex(r=>r.me);
+ const pd=(r,c,h)=>`<div class="pd ${c}"><div class="av">${r.nm[0]}</div><div class="nm">${r.nm}</div><div class="pt">${r.p.toLocaleString()}점</div><div class="blk" style="height:${h}px">${r.rank}</div></div>`;
+ const mv=m=>m>0?`<div class="move up">▲${m}</div>`:m<0?`<div class="move dn">▼${-m}</div>`:'<div class="move eq">-</div>';
+ root.innerHTML=`<div class="app">
+  <div class="top"><div class="logo"><span>for</span>YFL</div><div class="live"><i></i>실시간</div></div>
+  <h1>${S.name}님은 지금<br><b>${meI+1}위</b>예요</h1>
+  <div class="seg" style="margin-bottom:16px"><button class="${rankMode==='today'?'on':''}" onclick="rankMode='today';rank()">오늘</button><button class="${rankMode==='total'?'on':''}" onclick="rankMode='total';rank()">이번 학기 누적</button></div>
+  <div class="card" style="padding:24px 20px 0">
+   <div class="podium">${pd(top[1],'p2',56)}${pd(top[0],'p1',84)}${pd(top[2],'p3',40)}</div></div>
+  <div class="card" style="padding:8px 20px">${rows.slice(3).map(r=>`<div class="rank ${r.me?'me':''}"><div class="rk">${r.rank}</div><div class="av">${r.nm[0]}</div><div class="nm">${r.nm}<small>${r.g}</small></div><div class="pt">${r.p.toLocaleString()}</div>${r.me?'<div class="move eq"></div>':mv(r.mv)}</div>`).join('')}</div>
+  <div class="hint" style="text-align:center;margin-top:4px">활동 기수는 실명, 엑싯 기수는 닉네임으로 표시돼요<br>시연판 랭킹 인원은 예시입니다</div>
+ </div>${tabbar('rank')}`;
+}
+
+/* ---------- 5. 캘린더 ---------- */
+let calY=today.getFullYear(),calM=today.getMonth(),calSel=T;
+function cal(){
+ const first=new Date(calY,calM,1),startD=new Date(first);startD.setDate(1-first.getDay());
+ const byDay={};EVENTS.forEach(e=>(byDay[e[0]]=byDay[e[0]]||[]).push(e));
+ let cells='';for(let i=0;i<42;i++){const d=new Date(startD);d.setDate(startD.getDate()+i);const k=ymd(d);
+  if(i>=35&&d.getMonth()!==calM)break;
+  const ev=byDay[k]||[];
+  cells+=`<div class="c ${d.getMonth()!==calM?'out':''} ${d.getDay()===0?'sun':''} ${k===T?'today':''} ${k===calSel&&k!==T?'sel':''}" data-k="${k}"><u>${d.getDate()}</u><s>${ev.map(e=>`<em class="${e[1]}"></em>`).join('')}</s></div>`}
+ const sel=byDay[calSel]||[];const sd=new Date(calSel+'T00:00:00');
+ const mList=EVENTS.filter(e=>e[0]>=T).slice(0,4);
+ const evRow=e=>{const [nm,c,bg]=KCOL[e[1]];return evHTML(e).replace(/<div class="dday[^"]*">[^<]*<\/div>$/,'')+''}
+ const evLine=e=>{const [kn,c,bg]=KCOL[e[1]];const d=new Date(e[0]+'T00:00:00');return`<div class="ev"><div class="date"><b>${d.getDate()}</b><span>${'일월화수목금토'[d.getDay()]}</span></div><div><div class="nm">${e[2]}</div><div class="sb">${e[3]}</div></div><span class="kind" style="color:${c};background:${bg}">${kn}</span></div>`};
+ root.innerHTML=`<div class="app">
+  <div class="top"><div class="logo"><span>for</span>YFL</div>${sv('bell','icon')}</div>
+  <h1>이번 달 학회 일정</h1>
+  <div class="card">
+   <div class="mhead"><button id="pv">${sv('left')}</button><b>${calY}년 ${calM+1}월</b><button id="nx">${sv('chev')}</button></div>
+   <div class="cal">${'일월화수목금토'.split('').map(w=>`<div class="wd">${w}</div>`).join('')}${cells}</div>
+   <div class="legend"><span><i></i>세션</span><span><i style="background:var(--bad)"></i>마감</span><span><i style="background:var(--good)"></i>행사</span></div>
+  </div>
+  <div class="sec"><h2>${sd.getMonth()+1}월 ${sd.getDate()}일 ${'일월화수목금토'[sd.getDay()]}요일</h2></div>
+  <div class="card" style="padding:10px 20px">${sel.length?sel.map(evLine).join(''):'<div class="ev"><div class="sb" style="font-size:14px;color:var(--t3)">일정이 없어요</div></div>'}</div>
+  <div class="sec"><h2>다가오는 일정</h2></div>
+  <div class="card" style="padding:10px 20px">${mList.map(evHTML).join('')}</div>
+  <div class="hint" style="text-align:center">시연판 일정은 예시입니다. 운영판에서는 회장단이 구글 시트로 관리해요</div>
+ </div>${tabbar('cal')}`;
+ root.querySelector('#pv').onclick=()=>{calM--;if(calM<0){calM=11;calY--}cal()};
+ root.querySelector('#nx').onclick=()=>{calM++;if(calM>11){calM=0;calY++}cal()};
+ root.querySelectorAll('.cal .c').forEach(c=>c.onclick=()=>{calSel=c.dataset.k;cal()});
+}
+
+/* ---------- 6. 진로 ---------- */
+function career(){
+ const open=+(qs.get('open')??0);
+ if(!dayDone().job){dayDone().job=1;save()}
+ root.innerHTML=`<div class="app">
+  <div class="top"><div class="logo"><span>for</span>YFL</div>${sv('bell','icon')}</div>
+  <h1>선배들이 간 길,<br><b>직무 카드</b>로 먼저 보기</h1>
+  ${JOBS.map((j,i)=>`<div class="card job ${i===open?'open':''}">
+   <div class="hd"><div class="ti">${sv(['chart','list','bag','home'][i])}</div><div class="tx"><div class="nm">${j.k}</div><div class="sb">${j.d}</div></div>${sv('down','chev')}</div>
+   <div class="body">
+    <div class="kv"><b>하는 일</b><p>${j.w}</p></div>
+    <div class="kv"><b>필요 역량</b><div class="chips">${j.c.map(x=>`<span>${x}</span>`).join('')}</div></div>
+    <div class="kv"><b>채용 시기</b><p>${j.t}</p></div>
+    <div class="kv"><b>진입 경로</b><p>${j.r}</p></div>
+   </div></div>`).join('')}
+  <div class="hint" style="text-align:center">운영판에서는 OB 인터뷰와 진로 가이드북 전체가 들어가요</div>
+ </div>${tabbar('career')}`;
+ root.querySelectorAll('.job').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+}
+
+/* ---------- 7. 피드백 ---------- */
+function feedback(){
+ const w=[8,14,22,12,26,18,10,20,28,16,9,24,14,19,27,12,8,17,23,11,15,25,13,9,21,16,12,24,18,10,14,8];
+ const m=(l,v)=>`<div class="meter"><span>${l}</span><div class="bar"><i style="width:${v}%"></i></div><em>${v}</em></div>`;
+ root.innerHTML=`<div class="app">
+  ${backBar('learn')}
+  <h1 style="margin-top:6px">액팅피치<br><b>피드백 노트</b></h1>
+  <div class="card"><div class="rec"><div class="mic">${sv('mic')}</div><div><div class="nm" style="font-size:16px;font-weight:700">12월 10일 액팅피치</div><div class="sb" style="font-size:13px;color:var(--t3);margin-top:3px">녹음 7분 42초 · AI 정리 완료</div></div></div>
+   <div class="wave">${w.map(h=>`<i style="height:${h}px"></i>`).join('')}</div></div>
+  <div class="sec"><h2>한눈에 보기</h2></div>
+  <div class="card">${m('논리 흐름',82)}${m('숫자 근거',64)}${m('전달력',76)}${m('Q&A 대응',58)}</div>
+  <div class="sec"><h2>AI 요약 노트</h2></div>
+  <div class="card note"><span class="pill g">잘한 점</span><ul><li>투자포인트 3개를 <b>헤드라인 먼저</b> 말하고 근거로 내려가 구조가 분명함</li><li>피어 멀티플 비교로 목표가 산정 근거를 제시함</li></ul></div>
+  <div class="card note"><span class="pill r">보완할 점</span><ul><li>WACC 가정 질문에 <b>베타 출처</b>를 바로 답하지 못함</li><li>리스크 요인 설명이 30초 미만으로 짧음</li></ul></div>
+  <div class="card note"><span class="pill n">나를 위한 추가 학습</span>
+   <div class="task" onclick="go('quiz/tech')" style="padding:10px 0"><div class="ti">${sv('list')}</div><div class="tx"><div class="nm" style="font-size:15px">WACC와 베타 구하는 법</div><div class="sb">Tech 퀴즈 5문제</div></div><div class="btn">풀기</div></div>
+   <div class="task" style="padding:10px 0"><div class="ti">${sv('book')}</div><div class="tx"><div class="nm" style="font-size:15px">리스크 요인 말하는 구조</div><div class="sb">선배 발표 예시 2개</div></div><div class="btn">보기</div></div>
+  </div>
+  <div class="hint" style="text-align:center">시연판은 예시 노트입니다. 운영판에서는 세션 녹음이 자동으로 정리돼요</div>
+ </div>${tabbar('learn')}`;
+}
+
+/* ---------- 뉴스, 용어 ---------- */
+function news(){
+ if(!dayDone().news){dayDone().news=1;save()}
+ root.innerHTML=`<div class="app">${backBar('home')}
+  <h1 style="margin-top:6px">회장단이 고른<br>오늘의 뉴스 <b>3건</b></h1>
+  ${NEWS.map((n,i)=>`<div class="card news"><div class="label" style="color:var(--navy)">${i+1}</div><h3>${n.t}</h3><div class="src">${n.s}</div><ul>${n.p.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}
+ </div>${tabbar('learn')}`;
+}
+function term(){
+ if(!dayDone().term){dayDone().term=1;save()}
+ root.innerHTML=`<div class="app">${backBar('home')}
+  <div class="label" style="margin-top:18px">오늘의 금융 용어</div>
+  <div class="card term" style="margin-top:8px"><div class="en">Cap Rate</div><div class="ko">자본환원율</div>
+   <div class="formula">Cap Rate = NOI ÷ 자산가격</div>
+   <div class="kv"><b>뜻</b><p>부동산이 1년 동안 벌어들이는 순영업소득(NOI)을 자산가격으로 나눈 수익률입니다.</p></div>
+   <div class="kv"><b>읽는 법</b><p>같은 NOI라면 Cap Rate가 낮을수록 자산가격이 비쌉니다. 금리가 오르면 투자자가 요구하는 Cap Rate도 올라 자산가격이 떨어집니다.</p></div>
+   <div class="kv"><b>시사 연결</b><p>8주차 이지스 뉴욕 오피스 사례: 고금리로 Cap Rate가 오르며 오피스 가치가 하락, 차환이 어려워졌습니다.</p></div>
+  </div>
+  <button class="cta ghost" style="margin-top:6px" onclick="go('quiz/tech')">관련 퀴즈 풀기</button>
+ </div>${tabbar('learn')}`;
+}
+
+if(!location.hash)location.hash=S?'home':'start';else render();
+</script>
+</body>
+</html>
