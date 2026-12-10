@@ -210,6 +210,39 @@ h1 b{color:var(--navy)}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .fade{animation:fd .22s ease}
 @keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== v2 글래스 포인트 ===== */
+.app>.top{position:sticky;top:10px;z-index:20;margin:0 -8px 10px;padding:0 14px;height:46px;border-radius:20px;
+ background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);
+ border:1px solid rgba(255,255,255,.75);box-shadow:0 6px 20px rgba(25,31,40,.08)}
+.tab{left:max(12px,calc(50% - 203px));right:max(12px,calc(50% - 203px));bottom:calc(12px + env(safe-area-inset-bottom));padding:9px 4px 8px;border-radius:24px;border-top:0;
+ background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+ border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 24px rgba(22,83,126,.12)}
+.tab button{color:var(--t2)} .tab .on{color:var(--navy)}
+.g-sheet{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:430px;margin:0 auto;padding:10px 20px calc(18px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;
+ background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+ border-top:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 -8px 28px rgba(25,31,40,.10)}
+.g-sheet .grab{width:36px;height:4px;border-radius:2px;background:rgba(25,31,40,.15);margin:0 auto 14px}
+.g-sheet h3{font-size:18px;font-weight:800;margin-bottom:8px} .g-sheet h3.ok{color:var(--good)} .g-sheet h3.no{color:var(--bad)}
+.g-sheet p{font-size:15px;line-height:1.6;color:var(--t1);margin-bottom:16px;word-break:keep-all}
+.g-me{position:fixed;left:max(12px,calc(50% - 203px));right:max(12px,calc(50% - 203px));bottom:calc(86px + env(safe-area-inset-bottom));z-index:25;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:20px;color:#fff;
+ background:rgba(22,83,126,.80);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+ border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 28px rgba(22,83,126,.28)}
+.g-me .rk{font-size:18px;font-weight:800;min-width:22px;text-align:center}
+.g-me .av{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-weight:700}
+.g-me .nm{flex:1;font-size:15px;font-weight:700} .g-me .nm small{display:block;font-size:12px;font-weight:500;opacity:.75;margin-top:2px}
+.g-me .pt{font-size:20px;font-weight:800;letter-spacing:-0.4px}
+.g-me .up{position:absolute;top:-10px;right:14px;background:#fff;color:var(--navy);font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;box-shadow:0 4px 12px rgba(22,83,126,.2)}
+.rankPad{height:84px}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+ .app>.top,.tab{background:rgba(255,255,255,.97)} .g-sheet{background:#fff} .g-me{background:var(--navy)}}
+/* ===== v2 모션 보조 ===== */
+.opt{transition:transform .16s cubic-bezier(.2,0,0,1)} .opt:active{transform:scale(.97)}
+.sring{position:relative;width:180px;height:180px;margin:14px auto 6px}
+.sring svg{position:absolute;inset:0}
+.sring .score{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0}
+.ptc{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:40}
+@media (prefers-reduced-motion:reduce){.opt{transition:none}}
 </style>
 </head>
 <body>
@@ -326,9 +359,84 @@ function render(){
  const [r,a1]=location.hash.slice(1).split('/');
  if(!S&&r!=='start'){go('start');return}
  const V={start,home,learn,quiz:()=>quiz(a1),rank,cal,career,feedback,news,term}[r]||home;
- window.scrollTo(0,0);V();root.firstElementChild&&root.firstElementChild.classList.add('fade');
+ window.scrollTo(0,0);V();afterRender(r);
 }
 window.addEventListener('hashchange',render);
+/* ===== v2 모션 ===== */
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+function spring(k,w,fb){if(!(window.CSS&&CSS.supports('animation-timing-function','linear(0, 1)')))return fb;const a=[];for(let i=0;i<=40;i++){const t=i/40;a.push(i===40?1:+(1-Math.exp(-k*t)*Math.cos(w*t)).toFixed(4))}return'linear('+a.join(',')+')'}
+const EASE={out:'cubic-bezier(.22,1,.36,1)',std:'cubic-bezier(.2,0,0,1)',emph:'cubic-bezier(.05,.7,.1,1)',pop:spring(6,12,'cubic-bezier(.34,1.56,.64,1)'),sheet:spring(7,9,'cubic-bezier(.32,1.25,.5,1)')};
+function A(el,kf,o){if(!el||RM.matches||!el.animate)return null;return el.animate(kf,Object.assign({fill:'both'},o))}
+function countUp(el,from,to,ms,delay,fmt){if(!el)return;fmt=fmt||(v=>Math.round(v).toLocaleString());if(RM.matches){el.textContent=fmt(to);return}
+ el.textContent=fmt(from);setTimeout(()=>{const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,4);el.textContent=fmt(from+(to-from)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)},delay||0)}
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+let lastRoute=null,homeOnce=false;
+function afterRender(r){
+ // D: 카드 진입 스태거 + 탭 아이콘 탄성
+ const app=root.querySelector('.app');
+ if(app){const els=[...app.children].filter(e=>!e.classList.contains('top')&&e.offsetParent!==null);
+  const first=(r==='home'&&!homeOnce);if(r==='home')homeOnce=true;
+  els.forEach((e,i)=>A(e,[{opacity:0,transform:`translateY(${first?16:8}px)`},{opacity:1,transform:'none'}],{duration:first?420:260,delay:Math.min(i,5)*(first?60:40),easing:EASE.out}));}
+ const on=root.querySelector('.tab .on svg');if(on&&lastRoute!==r&&lastRoute!==null)A(on,[{transform:'scale(.86)'},{transform:'scale(1)'}],{duration:300,easing:EASE.pop});
+ lastRoute=r;
+ if(r==='home'||!r)animHome();
+ if(root.querySelector('.sring'))animResult();
+}
+// B: 진행 링 채움 + 퍼센트 카운트업 + 요일 팝 + 연속일 롤업
+function animHome(){
+ const ring=root.querySelector('.ring');if(!ring)return;
+ const arc=ring.querySelectorAll('circle')[1],C=169.6,to=+arc.getAttribute('stroke-dashoffset'),pct=Math.round((1-to/C)*100);
+ A(arc,[{strokeDashoffset:C},{strokeDashoffset:to}],{duration:900,delay:200,easing:EASE.out});
+ countUp(ring.querySelector('b'),0,pct,900,200,v=>Math.round(v)+'%');
+ root.querySelectorAll('.week .d.on i').forEach((i,k)=>A(i,[{transform:'scale(.4)'},{transform:'scale(1)'}],{duration:260,delay:300+k*50,easing:EASE.pop}));
+ const big=root.querySelector('.streak .big');if(big){const cur=parseInt(big.textContent)||0,last=+(LS('yfl_lastStreak')||0);
+  if(last&&cur>last){const n=big.firstChild;A(big,[{transform:'translateY(14px)',opacity:0},{transform:'none',opacity:1}],{duration:380,delay:700,easing:EASE.emph});
+   const td=root.querySelector('.week .d.today i');if(td)A(td,[{boxShadow:'0 0 0 0 rgba(22,83,126,.6)'},{boxShadow:'0 0 0 12px rgba(22,83,126,0)'}],{duration:600,delay:900,easing:'ease-out'})}
+  LS('yfl_lastStreak',cur)}
+}
+// A: 정답 팝 / 오답 흔들림 / 나머지 흐림 / 진행 바 / 바텀시트
+function animQuiz(ok,picked,ans,i,n){
+ const opt=j=>root.querySelector(`.opt[data-j="${j}"]`);
+ A(opt(ans)&&opt(ans).querySelector('i')||opt(ans),[{transform:'scale(.4)'},{transform:'scale(1)'}],{duration:420,delay:100,easing:EASE.pop});
+ if(!ok)A(opt(picked),[0,-8,8,-6,6,-3,0].map(x=>({transform:`translateX(${x}px)`})),{duration:360,easing:'ease-out'});
+ root.querySelectorAll('.opt.dim').forEach(e=>A(e,[{opacity:1},{opacity:.45}],{duration:200,easing:'ease-out'}));
+ const bar=root.querySelector('.qtop .bar i');if(bar)A(bar,[{width:i/n*100+'%'},{width:(i+1)/n*100+'%'}],{duration:400,delay:180,easing:EASE.out});
+ A(document.getElementById('sheet'),[{transform:'translateY(110%)'},{transform:'none'}],{duration:520,delay:200,easing:EASE.sheet});
+}
+// E: 결과 점수 링 + 카운트업 + 착지 탄성 + 입자 + 문구 스태거
+function animResult(){
+ const s=root.querySelector('.sring');const c=+s.dataset.c,n=+s.dataset.n;const arc=s.querySelector('.sarc');const to=490.1*(1-c/n);
+ A(arc,[{strokeDashoffset:490.1},{strokeDashoffset:to}],{duration:1100,delay:250,easing:EASE.out});
+ countUp(s.querySelector('.scN'),0,c,1100,250);
+ A(s,[{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:380,delay:1350,easing:EASE.pop});
+ const later=[...root.querySelectorAll('.result .msg,.result .msg2,.stat3>div,.ctaBox .cta')];
+ later.forEach((e,k)=>A(e,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:360,delay:1350+k*75,easing:EASE.out}));
+ if(c>=4&&!RM.matches)setTimeout(()=>burst(s),1300);
+}
+function burst(el){const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;const cols=['#16537E','#7FA8C6','#C9D6E0'];
+ for(let i=0;i<16;i++){const p=document.createElement('i');p.className='ptc';p.style.left=cx+'px';p.style.top=cy+'px';p.style.background=cols[i%3];document.body.appendChild(p);
+  const a=i/16*Math.PI*2,d=95+Math.random()*40,x=Math.cos(a)*d,y=Math.sin(a)*d;
+  const an=p.animate([{transform:'translate(-50%,-50%) rotate(0)',opacity:1},{transform:`translate(${x}px,${y}px) rotate(${180+i*20}deg)`,opacity:1,offset:.6},{transform:`translate(${x}px,${y+60}px) rotate(${300+i*20}deg)`,opacity:0}],{duration:900,easing:'cubic-bezier(.2,.6,.3,1)'});
+  an.onfinish=()=>p.remove()}}
+// 내 순위 고정 카드
+function meCard(rows,meI){const me=rows[meI],up=rows[meI-1];
+ return`<div class="g-me" id="gme"><div class="rk">${me.rank}</div><div class="av">${me.nm[0]}</div><div class="nm">${me.nm}<small>${me.g}${up?` · ${up.rank}위와 ${(up.p-me.p).toLocaleString()}점 차`:' · 현재 1위'}</small></div><div class="pt">${me.p.toLocaleString()}</div></div>`}
+// C: 순위 상승 (이전 방문 대비)
+function animRank(cur,pt){
+ const k='yfl_prevRank_'+rankMode,prev=+(LS(k)||0),kp='yfl_prevPt_'+rankMode,pp=+(LS(kp)||0);LS(k,cur);LS(kp,pt);
+ const card=document.getElementById('gme');if(!card)return;
+ A(card,[{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:420,delay:150,easing:EASE.out});
+ if(!prev||cur>=prev)return;
+ const d=prev-cur;
+ const row=root.querySelector('.rank.me')||root.querySelector('.podium .pd');
+ if(row){A(row,[{transform:'scale(1)'},{transform:'scale(1.03)',boxShadow:'0 8px 20px rgba(22,83,126,.18)'}],{duration:200,easing:EASE.std,fill:'none'});
+  A(row,[{transform:`translateY(${Math.min(d,4)*52}px)`},{transform:'none'}],{duration:650,delay:200,easing:EASE.emph});}
+ countUp(card.querySelector('.pt'),pp||pt,pt,800,200);
+ const b=document.createElement('div');b.className='up';b.textContent='▲'+d;card.appendChild(b);
+ A(b,[{transform:'scale(.4)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:300,delay:850,easing:EASE.pop});
+ setTimeout(()=>toast(d+'계단 올라갔어요'),900);
+}
+
 
 /* ---------- 1. 시작 ---------- */
 function start(){
@@ -423,11 +531,11 @@ function quiz(id){
    <div class="qtag">${it.tag}</div>
    <div class="qq">${it.q}</div>
    ${opts}
-   ${answered?`<div class="exp fade"><h3 class="${ok?'ok':'no'}">${ok?'정답이에요 +10점':'아쉬워요, 정답은 '+(it.type==='ox'?['O','X'][it.a]:(it.a+1)+'번')}</h3><p>${it.e}</p></div><div style="height:90px"></div>`:''}
-  </div>${answered?`<div class="ctaBox"><div><button class="cta" id="nx">${st.i+1<n?'다음 문제':'결과 보기'}</button></div></div>`:''}`;
+   ${answered?`<div style="height:300px"></div>`:''}
+  </div>${answered?`<div class="g-sheet" id="sheet"><div class="grab"></div><h3 class="${ok?'ok':'no'}">${ok?'정답이에요 +10점':'아쉬워요, 정답은 '+(it.type==='ox'?['O','X'][it.a]:(it.a+1)+'번')}</h3><p>${it.e}</p><button class="cta" id="nx">${st.i+1<n?'다음 문제':'결과 보기'}</button></div>`:''}`;
   root.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(picked!==null)return;picked=+b.dataset.j;
-   st.ans[st.i]=picked;if(picked===it.a)S.score[T]=(S.score[T]||0)+10;save();draw()});
-  const nx=root.querySelector('#nx');if(nx)nx.onclick=()=>{st.i++;save();quiz(id)};
+   st.ans[st.i]=picked;if(picked===it.a)S.score[T]=(S.score[T]||0)+10;save();draw();animQuiz(picked===it.a,picked,it.a,st.i,Q.items.length)});
+  const nx=root.querySelector('#nx');if(nx)nx.onclick=()=>{st.i++;save();quiz(id);if(root.querySelector('.sring'))animResult()};
  };
  if(pick!==null&&st.i===0&&!st.ans.length){picked=+pick}
  draw();
@@ -438,7 +546,7 @@ function quizResult(id){
  const rows=ranked('today');const me=rows.findIndex(r=>r.me)+1;
  root.innerHTML=`<div class="app noTab"><div class="result">
   <div class="label">${Q.title} 결과</div>
-  <div class="score">${c}<small> / ${n}</small></div>
+  <div class="sring" data-c="${c}" data-n="${n}"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="78" fill="none" stroke="#E9F1F6" stroke-width="12"/><circle class="sarc" cx="90" cy="90" r="78" fill="none" stroke="#16537E" stroke-width="12" stroke-linecap="round" stroke-dasharray="490.1" stroke-dashoffset="${490.1*(1-c/n)}" transform="rotate(-90 90 90)"/></svg><div class="score"><span class="scN">${c}</span><small> / ${n}</small></div></div>
   <div class="msg">${c===n?'완벽해요':c>=3?'좋아요, 거의 다 왔어요':'해설로 한 번 더 정리해요'}</div>
   <div class="msg2">오늘의 랭킹 ${me}위로 올라갔어요</div>
   <div class="card stat3" style="margin-top:28px;padding:18px 0"><div><b>+${c*10}</b><span>획득 점수</span></div><div><b>${streak()}일</b><span>연속 학습</span></div><div><b>${me}위</b><span>오늘 순위</span></div></div>
@@ -470,7 +578,9 @@ function rank(){
    <div class="podium">${pd(top[1],'p2',56)}${pd(top[0],'p1',84)}${pd(top[2],'p3',40)}</div></div>
   <div class="card" style="padding:8px 20px">${rows.slice(3).map(r=>`<div class="rank ${r.me?'me':''}"><div class="rk">${r.rank}</div><div class="av">${r.nm[0]}</div><div class="nm">${r.nm}<small>${r.g}</small></div><div class="pt">${r.p.toLocaleString()}</div>${r.me?'<div class="move eq"></div>':mv(r.mv)}</div>`).join('')}</div>
   <div class="hint" style="text-align:center;margin-top:4px">활동 기수는 실명, 엑싯 기수는 닉네임으로 표시돼요<br>시연판 랭킹 인원은 예시입니다</div>
- </div>${tabbar('rank')}`;
+  <div class="rankPad"></div>
+ </div>${meCard(rows,meI)}${tabbar('rank')}`;
+ animRank(meI+1,rows[meI].p);
 }
 
 /* ---------- 5. 캘린더 ---------- */
