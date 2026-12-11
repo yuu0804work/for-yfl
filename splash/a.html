@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>for YFL 시작 로고 시안</title>
+<style>
+:root{--navy:#16537E;--tint:#E9F1F6;--bg:#F4F5F7;--t1:#191F28;--t2:#4E5968;--t3:#8B95A1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:var(--t1);font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+button{border:0;background:none;font:inherit;cursor:pointer;color:inherit}
+.doc{max-width:900px;margin:0 auto;padding:36px 16px 40px}
+.doc>header h1{font-size:28px;font-weight:800;letter-spacing:-.6px;line-height:1.3}.doc>header h1 b{color:var(--navy)}
+.doc>header p{font-size:15px;color:var(--t2);margin-top:8px;line-height:1.6}
+.sum{background:var(--tint);border-radius:16px;padding:18px 20px;margin:22px 0 8px;font-size:14px;line-height:1.7}.sum b{color:var(--navy)}
+.cand{margin-top:44px}.no{font-size:13px;font-weight:700;color:var(--navy)}
+.cand h2{font-size:21px;font-weight:800;letter-spacing:-.4px;margin:4px 0 8px}
+.why{font-size:14px;color:var(--t2);line-height:1.65;margin-bottom:16px}
+.row{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.spec{flex:1;min-width:240px;background:var(--bg);border-radius:14px;padding:16px 18px;font-size:13px;line-height:1.7;color:var(--t2)}
+.spec h3{font-size:13px;color:var(--t1);margin-bottom:4px}
+.replay{margin-top:10px;font-size:13px;font-weight:700;color:var(--navy);background:var(--tint);border-radius:999px;padding:7px 14px}
+/* 폰 */
+.phone{position:relative;width:280px;height:560px;border-radius:34px;background:var(--bg);overflow:hidden;box-shadow:0 0 0 7px #191F28,0 18px 40px rgba(25,31,40,.16);flex:none}
+.home{position:absolute;inset:0;padding:14px 16px}
+.home .top{display:flex;justify-content:space-between;align-items:center;height:40px;padding:0 12px;border-radius:16px;background:rgba(255,255,255,.7);margin:0 -6px 14px}
+.logo{font-weight:800;color:var(--navy);letter-spacing:-.3px;font-size:17px}.logo span{font-weight:500;color:var(--t3);margin-right:3px}
+.home h1{font-size:20px;font-weight:800;line-height:1.35;margin-bottom:14px}.home h1 b{color:var(--navy)}
+.home .c{background:#fff;border-radius:16px;height:86px;margin-bottom:10px}
+.home .c.n{background:var(--navy);height:64px}
+.sp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:5}
+.word{font-size:44px;font-weight:800;letter-spacing:-1px;color:var(--navy);display:flex;align-items:baseline;gap:6px}
+.word .for{font-size:22px;font-weight:500;color:var(--t3);letter-spacing:0}
+.word .L{display:inline-block}
+.tag{margin-top:10px;font-size:12px;font-weight:600;color:var(--t3);letter-spacing:.5px}
+/* B 남색 원 */
+.circ{position:absolute;left:50%;top:50%;width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;background:var(--navy)}
+.vB .word,.vB .word .for{color:#fff}.vB .word .for{opacity:.7}
+/* C 링 */
+.ringS{position:absolute;width:170px;height:170px}
+/* D 글래스 */
+.blob{position:absolute;border-radius:50%;filter:blur(30px)}
+.glass{position:relative;padding:26px 30px;border-radius:28px;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 #fff,0 10px 30px rgba(22,83,126,.15);overflow:hidden}
+.sheen{position:absolute;top:-20%;bottom:-20%;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-15deg)}
+</style></head><body>
+<div class="doc">
+<header><h1>앱 시작 <b>로고 스플래시</b> 시안</h1>
+<p>앱을 열면 1.5~2초 동안 for YFL 로고가 뜬 뒤 홈으로 넘어가는 장면. 토스 시작 화면처럼 짧고 차분하게, 형님 선호대로 튕김 없이 부드럽게 감속하는 움직임만 사용. 각 데모는 자동 재생, 다시 재생 버튼으로 반복.</p></header>
+<div class="sum"><b>시안 5개</b> A 글자 순서대로 떠오름 / B 남색 원 확장 / C 진행 링 그리기 / D 유리 카드와 빛 반사 / E 로고가 헤더 자리로 날아감<br>
+<b>추천</b> E. 시작 로고가 홈 상단 로고로 그대로 이어져 "앱 하나"라는 인상, 토스와 가장 가까운 연출. 공식 로고 파일이 생기면 글자 대신 그대로 교체 가능</div>
+
+<section class="cand"><div class="no">시안 A</div><h2 data-design="A 글자 순서대로 떠오름">글자 순서대로 떠오름</h2>
+<div class="why">흰 화면에 Y, F, L이 한 글자씩 아래에서 떠오르고, 이어서 for와 학회 이름이 옅게 등장. 가장 담백한 안.</div>
+<div class="row"><div><div class="phone" data-v="A"></div><button class="replay">다시 재생</button></div>
+<div class="spec"><h3>타이밍</h3>글자당 700ms, 시차 110ms, <code>cubic-bezier(.32,.72,0,1)</code><br>for, 학회명 500ms 페이드<br>1.4초 유지 후 화면 전체 400ms 페이드아웃<h3 style="margin-top:8px">총 길이</h3>약 1.9초</div></div></section>
+
+<section class="cand"><div class="no">시안 B</div><h2 data-design="B 남색 원 확장">남색 원 확장</h2>
+<div class="why">가운데 작은 남색 점이 화면 전체로 번지며 배경이 되고, 그 위에 흰 로고. 끝날 때 원이 다시 줄어들며 홈이 드러남. 브랜드 색이 가장 강하게 남는 안.</div>
+<div class="row"><div><div class="phone vB" data-v="B"></div><button class="replay">다시 재생</button></div>
+<div class="spec"><h3>타이밍</h3>원 확장 800ms, 로고 페이드업 600ms (300ms 시작)<br>퇴장: 원 축소 + 로고 페이드 600ms<h3 style="margin-top:8px">총 길이</h3>약 2.0초</div></div></section>
+
+<section class="cand"><div class="no">시안 C</div><h2 data-design="C 진행 링 그리기">진행 링 그리기</h2>
+<div class="why">로고 둘레로 남색 링이 한 바퀴 그려진 뒤 로고가 선명해짐. 앱의 "오늘 루틴 진행 링"과 같은 모양이라 매일 쌓는 학습이라는 의미 연결.</div>
+<div class="row"><div><div class="phone" data-v="C"></div><button class="replay">다시 재생</button></div>
+<div class="spec"><h3>타이밍</h3>링 그리기 1000ms <code>cubic-bezier(.65,0,.35,1)</code><br>로고 흐림에서 선명 600ms<br>링 완성 순간 로고 1.02배 미세 확대 후 복귀<h3 style="margin-top:8px">총 길이</h3>약 2.0초</div></div></section>
+
+<section class="cand"><div class="no">시안 D</div><h2 data-design="D 유리 카드와 빛 반사">유리 카드와 빛 반사</h2>
+<div class="why">남색 빛 덩어리가 천천히 움직이는 배경 위에 유리 카드가 떠오르고, 카드 위로 빛이 한 번 스쳐 지나감. 앱의 글래스 요소와 톤 통일.</div>
+<div class="row"><div><div class="phone" data-v="D"></div><button class="replay">다시 재생</button></div>
+<div class="spec"><h3>타이밍</h3>카드 진입 700ms (아래 12px, 흐림 8px에서 선명)<br>빛 반사 900ms, 800ms 시점<br>배경 빛 덩어리 2초 동안 느리게 이동<h3 style="margin-top:8px">주의점</h3>저사양 폰에서 blur 부담, 대체 스타일 필요</div></div></section>
+
+<section class="cand"><div class="no">시안 E</div><h2 data-design="E 로고가 헤더 자리로 날아감">로고가 헤더 자리로 날아감</h2>
+<div class="why">가운데 크게 뜬 로고가 잠시 머문 뒤 작아지며 홈 화면 상단 로고 자리로 그대로 이동, 동시에 홈 카드가 아래에서 차례로 올라옴. 시작 화면과 앱이 끊기지 않고 이어짐.</div>
+<div class="row"><div><div class="phone" data-v="E"></div><button class="replay">다시 재생</button></div>
+<div class="spec"><h3>타이밍</h3>로고 등장 600ms, 700ms 유지<br>헤더로 이동 750ms <code>cubic-bezier(.32,.72,0,1)</code><br>홈 카드 진입 시차 70ms<h3 style="margin-top:8px">총 길이</h3>약 2.1초</div></div></section>
+</div>
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const E='cubic-bezier(.32,.72,0,1)';
+const HOME=`<div class="home"><div class="top"><div class="logo"><span>for</span>YFL</div></div><h1>연세님,<br>오늘 루틴 <b>3개</b> 남았어요</h1><div class="c"></div><div class="c n"></div><div class="c"></div><div class="c"></div></div>`;
+const WORD=`<div class="word"><span class="for">for</span><span class="L">Y</span><span class="L">F</span><span class="L">L</span></div>`;
+const an=(el,kf,o)=>el&&el.animate(kf,Object.assign({fill:'both',easing:E},o));
+const P={
+ A(ph){ph.insertAdjacentHTML('beforeend',`<div class="sp" style="background:#fff">${WORD}<div class="tag">YONSEI FINANCE LEADERS</div></div>`);
+  const sp=ph.querySelector('.sp'),Ls=sp.querySelectorAll('.L');
+  Ls.forEach((l,i)=>an(l,[{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:700,delay:150+i*110}));
+  an(sp.querySelector('.for'),[{opacity:0},{opacity:1}],{duration:500,delay:550});
+  an(sp.querySelector('.tag'),[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:500,delay:700});
+  an(sp,[{opacity:1},{opacity:0}],{duration:400,delay:1500,easing:'ease-in'});homeIn(ph,1650)},
+ B(ph){ph.insertAdjacentHTML('beforeend',`<div class="sp"><div class="circ"></div><div style="position:relative">${WORD}</div></div>`);
+  const sp=ph.querySelector('.sp'),c=sp.querySelector('.circ'),w=sp.querySelector('.word');
+  an(c,[{transform:'scale(.1)'},{transform:'scale(15)'}],{duration:800,easing:'cubic-bezier(.65,0,.35,1)'});
+  an(w,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:600,delay:300});
+  an(c,[{transform:'scale(15)'},{transform:'scale(0)'}],{duration:600,delay:1400,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'});
+  an(w,[{opacity:1},{opacity:0,transform:'scale(.96)'}],{duration:400,delay:1400,easing:'ease-in',fill:'forwards'});
+  setTimeout(()=>sp.remove(),2050);homeIn(ph,1600)},
+ C(ph){ph.insertAdjacentHTML('beforeend',`<div class="sp" style="background:#fff"><svg class="ringS" viewBox="0 0 170 170"><circle cx="85" cy="85" r="76" fill="none" stroke="#E9F1F6" stroke-width="6"/><circle class="arc" cx="85" cy="85" r="76" fill="none" stroke="#16537E" stroke-width="6" stroke-linecap="round" stroke-dasharray="477.5" stroke-dashoffset="477.5" transform="rotate(-90 85 85)"/></svg><div style="position:relative">${WORD}</div></div>`);
+  const sp=ph.querySelector('.sp'),w=sp.querySelector('.word');
+  an(sp.querySelector('.arc'),[{strokeDashoffset:477.5},{strokeDashoffset:0}],{duration:1000,delay:150,easing:'cubic-bezier(.65,0,.35,1)'});
+  an(w,[{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0)'}],{duration:600,delay:300});
+  an(w,[{transform:'scale(1)'},{transform:'scale(1.02)'},{transform:'scale(1)'}],{duration:500,delay:1150,fill:'none'});
+  an(sp,[{opacity:1},{opacity:0}],{duration:400,delay:1650,easing:'ease-in'});homeIn(ph,1800)},
+ D(ph){ph.insertAdjacentHTML('beforeend',`<div class="sp" style="background:#EEF3F7"><span class="blob" style="width:200px;height:200px;background:#16537E;opacity:.5;left:-40px;top:120px"></span><span class="blob" style="width:160px;height:160px;background:#7FA8C6;opacity:.6;right:-30px;top:280px"></span><div class="glass">${WORD}<span class="sheen"></span></div></div>`);
+  const sp=ph.querySelector('.sp'),[b1,b2]=sp.querySelectorAll('.blob'),g=sp.querySelector('.glass');
+  an(b1,[{transform:'translate(0,0)'},{transform:'translate(60px,-30px)'}],{duration:2000,easing:'ease-in-out'});
+  an(b2,[{transform:'translate(0,0)'},{transform:'translate(-50px,-60px)'}],{duration:2000,easing:'ease-in-out'});
+  an(g,[{opacity:0,transform:'translateY(12px)',filter:'blur(8px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:700,delay:150});
+  an(sp.querySelector('.sheen'),[{left:'-60%'},{left:'130%'}],{duration:900,delay:800,easing:'cubic-bezier(.4,0,.2,1)'});
+  an(sp,[{opacity:1},{opacity:0}],{duration:450,delay:1750,easing:'ease-in'});homeIn(ph,1900)},
+ E(ph){ph.insertAdjacentHTML('beforeend',`<div class="sp" style="background:var(--bg)"></div><div class="fly logo" style="position:absolute;z-index:6;font-size:17px;left:0;top:0;transform-origin:0 0"><span>for</span>YFL</div>`);
+  const sp=ph.querySelector('.sp'),fly=ph.querySelector('.fly'),tgt=ph.querySelector('.home .logo');
+  tgt.style.opacity=0;
+  const pr=ph.getBoundingClientRect(),tr=tgt.getBoundingClientRect(),fw=fly.offsetWidth,fh=fly.offsetHeight,S=2.4;
+  const cx=(pr.width-fw*S)/2,cy=(pr.height-fh*S)/2-10,tx=tr.left-pr.left,ty=tr.top-pr.top;
+  an(fly,[{opacity:0,transform:`translate(${cx}px,${cy+16}px) scale(${S})`},{opacity:1,transform:`translate(${cx}px,${cy}px) scale(${S})`}],{duration:600,delay:150});
+  an(fly,[{transform:`translate(${cx}px,${cy}px) scale(${S})`},{transform:`translate(${tx}px,${ty}px) scale(1)`}],{duration:750,delay:1450,fill:'forwards'});
+  an(sp,[{opacity:1},{opacity:0}],{duration:500,delay:1500});
+  setTimeout(()=>{tgt.style.opacity=1;fly.remove()},2220);homeIn(ph,1650,true)}
+};
+function homeIn(ph,t,noTop){[...ph.querySelectorAll('.home > *')].filter(e=>!(noTop&&e.classList.contains('top'))).forEach((e,i)=>an(e,[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:600,delay:t+i*70}))}
+function run(ph){ph.innerHTML=HOME;if(RM)return;P[ph.dataset.v](ph)}
+document.querySelectorAll('.phone').forEach(ph=>{run(ph);ph.parentNode.querySelector('.replay').onclick=()=>run(ph)});
+</script>
+<script>
+/* 시안 보고서 승인 패널: 디자인 섹션마다 승인/보류/반려 + 코멘트, 맨 아래 결과 복사 */
+(function () {
+  var TITLE = document.title || '시안 검토';
+  var KEY = 'review:' + location.pathname + ':' + TITLE;
+  var css = ''
+    + '.rv-box{float:right;clear:right;display:flex;flex-direction:column;gap:6px;align-items:flex-end;margin:0 0 8px 12px;font:600 13px/1.2 -apple-system,"Pretendard","Malgun Gothic",sans-serif}'
+    + '.rv-btns{display:flex;gap:4px}'
+    + '.rv-b{border:1.5px solid #c9d6e0;background:#fff;color:#4a5a68;border-radius:999px;padding:6px 11px;cursor:pointer;font:inherit}'
+    + '.rv-b.on[data-v="승인"]{background:#16537E;border-color:#16537E;color:#fff}'
+    + '.rv-b.on[data-v="보류"]{background:#E9F1F6;border-color:#16537E;color:#16537E}'
+    + '.rv-b.on[data-v="반려"]{background:#5b6670;border-color:#5b6670;color:#fff}'
+    + '.rv-c{width:190px;border:1px solid #c9d6e0;border-radius:8px;padding:6px 8px;font:400 12px/1.3 inherit}'
+    + '#rv-out{max-width:760px;margin:40px auto 60px;padding:20px;border-radius:16px;background:#E9F1F6;font-family:-apple-system,"Pretendard","Malgun Gothic",sans-serif}'
+    + '#rv-out h2{margin:0 0 10px;font-size:18px;color:#16537E}'
+    + '#rv-txt{width:100%;box-sizing:border-box;min-height:160px;border:1px solid #c9d6e0;border-radius:10px;padding:10px;font:13px/1.5 inherit;background:#fff}'
+    + '#rv-copy{margin-top:10px;width:100%;padding:14px;border:0;border-radius:12px;background:#16537E;color:#fff;font:700 16px inherit;cursor:pointer}'
+    + '#rv-msg{margin-top:6px;font-size:12px;color:#16537E;min-height:16px}'
+    + '@media(max-width:600px){.rv-box{float:none;align-items:stretch;margin:8px 0}.rv-c{width:100%;box-sizing:border-box}.rv-b{flex:1}}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  var state = load();
+
+  // 디자인 섹션 찾기: data-design > section 안 h2 > 모든 h2 (요약, 추천, 출처 류 제외)
+  var skip = /요약|추천|조합|레퍼런스|출처|참고 문헌|개요|목차|결론|마치며|후보 \d|CSS|공통/;
+  var inPhone = function (el) { return el.closest('.phone,.scr,[class*="phone"],[class*="frame"]'); };
+  var heads = [].slice.call(document.querySelectorAll('[data-design]'));
+  if (!heads.length) heads = [].slice.call(document.querySelectorAll('section.v .vt'));
+  if (!heads.length) heads = [].slice.call(document.querySelectorAll('h2')).filter(function (h) { return !skip.test(h.textContent) && !inPhone(h); });
+  var items = heads.map(function (h, i) {
+    var name = (h.getAttribute('data-design') || h.textContent).replace(/\s+/g, ' ').trim();
+    var id = 'd' + i + ':' + name.slice(0, 30);
+    var box = document.createElement('div'); box.className = 'rv-box';
+    var btns = document.createElement('div'); btns.className = 'rv-btns';
+    ['승인', '보류', '반려'].forEach(function (v) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'rv-b'; b.dataset.v = v; b.textContent = v;
+      b.onclick = function () {
+        var s = state[id] || {}; s.v = (s.v === v) ? '' : v; state[id] = s; save(state); paint(); update();
+      };
+      btns.appendChild(b);
+    });
+    var c = document.createElement('input'); c.className = 'rv-c'; c.placeholder = '코멘트 (선택)';
+    c.value = (state[id] && state[id].c) || '';
+    c.oninput = function () { var s = state[id] || {}; s.c = c.value; state[id] = s; save(state); update(); };
+    box.appendChild(btns); box.appendChild(c);
+    var host = h.tagName === 'H2' ? h : (h.querySelector('h2,h3') || h);
+    host.parentNode.insertBefore(box, host);
+    function paint() { [].forEach.call(btns.children, function (b) { b.classList.toggle('on', (state[id] || {}).v === b.dataset.v); }); }
+    paint();
+    return { id: id, name: name };
+  });
+
+  var out = document.createElement('section'); out.id = 'rv-out';
+  out.innerHTML = '<h2>검토 결과</h2><textarea id="rv-txt" readonly></textarea><button id="rv-copy" type="button">결과 복사</button><div id="rv-msg"></div>';
+  document.body.appendChild(out);
+  var txt = out.querySelector('#rv-txt');
+
+  function update() {
+    var lines = ['[' + TITLE + ' 검토 결과]'];
+    var cnt = { '승인': 0, '보류': 0, '반려': 0, '미정': 0 };
+    items.forEach(function (it, i) {
+      var s = state[it.id] || {}; var v = s.v || '미정'; cnt[v]++;
+      lines.push((i + 1) + '. ' + it.name + ': ' + v + (s.c ? ' / ' + s.c : ''));
+    });
+    lines.push('승인 ' + cnt['승인'] + ', 보류 ' + cnt['보류'] + ', 반려 ' + cnt['반려'] + ', 미정 ' + cnt['미정']);
+    txt.value = lines.join('\n');
+  }
+  update();
+
+  out.querySelector('#rv-copy').onclick = function () {
+    var msg = out.querySelector('#rv-msg');
+    function ok() { msg.textContent = '복사됨. 텔레그램에 붙여넣으시면 됩니다.'; }
+    function fallback() { txt.removeAttribute('readonly'); txt.select(); try { document.execCommand('copy'); ok(); } catch (e) { msg.textContent = '자동 복사 실패. 위 글을 길게 눌러 복사해주세요.'; } txt.setAttribute('readonly', ''); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt.value).then(ok, fallback); else fallback();
+  };
+})();
+
+</script>
+</body></html>
