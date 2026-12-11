@@ -22,6 +22,7 @@ input,select{font:inherit}
 .top{display:flex;justify-content:space-between;align-items:center;height:48px}
 .logo{font-size:19px;font-weight:800;letter-spacing:-0.3px;color:var(--navy)}
 .logo span{font-weight:500;color:var(--t3);margin-right:3px}
+.spl{position:fixed;inset:0;z-index:90}.sfly{position:fixed;left:0;top:0;z-index:91;transform-origin:0 0;white-space:nowrap;pointer-events:none}.sfly b{display:inline-block;font-weight:800}.sfly span{display:inline-block}.stag{position:fixed;left:0;right:0;z-index:91;text-align:center;font-size:12px;font-weight:600;color:var(--t3);letter-spacing:.5px;pointer-events:none}
 .icon{width:24px;height:24px;color:var(--t2)}
 .back{display:flex;align-items:center;gap:2px;font-size:16px;font-weight:600;color:var(--t2);height:48px}
 .back svg{width:24px;height:24px}
@@ -378,12 +379,31 @@ function countUp(el,from,to,ms,delay,fmt){if(!el)return;fmt=fmt||(v=>Math.round(
  el.textContent=fmt(from);setTimeout(()=>{const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,4);el.textContent=fmt(from+(to-from)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)},delay||0)}
 function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 let lastRoute=null,homeOnce=false,lastTabI=null;
+/* ===== 시작 로고 E1 (v2.2): for 먼저, Y F L 순서대로 떠오른 뒤 헤더 착지 ===== */
+let SPL=0;
+function splash(){const tgt=root.querySelector('.app .top .logo');if(!tgt)return;
+ const E1='cubic-bezier(.32,.72,0,1)',bg=getComputedStyle(document.body).backgroundColor||'#fff';
+ const sp=document.createElement('div');sp.className='spl';sp.style.background=bg;document.body.appendChild(sp);
+ const fly=document.createElement('div');fly.className='logo sfly';fly.innerHTML='<span>for</span><b>Y</b><b>F</b><b>L</b>';document.body.appendChild(fly);
+ const t=tgt.getBoundingClientRect(),S=2.6,fw=fly.offsetWidth,fh=fly.offsetHeight,cx=(innerWidth-fw*S)/2,cy=(innerHeight-fh*S)/2-16;
+ const at=(x,y,s)=>`translate(${x}px,${y}px) scale(${s})`;tgt.style.opacity=0;fly.style.transform=at(cx,cy,S);
+ const tag=document.createElement('div');tag.className='stag';tag.style.top=(cy+fh*S+8)+'px';tag.textContent='YONSEI FINANCE LEADERS';document.body.appendChild(tag);
+ const an=(el,kf,o)=>el.animate(kf,Object.assign({fill:'both',easing:E1},o));
+ an(fly.querySelector('span'),[{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:700,delay:150});
+ fly.querySelectorAll('b').forEach((l,i)=>an(l,[{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:700,delay:520+i*110}));
+ an(tag,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:500,delay:900});
+ an(tag,[{opacity:1},{opacity:0}],{duration:300,delay:1500,easing:'ease-in',fill:'forwards'});
+ an(fly,[{transform:at(cx,cy,S)},{transform:at(t.left,t.top,1)}],{duration:750,delay:1700,fill:'forwards'});
+ an(sp,[{opacity:1},{opacity:0}],{duration:500,delay:1750,fill:'forwards'});
+ setTimeout(()=>{tgt.style.opacity='';fly.remove();tag.remove();sp.remove();SPL=0},2480)}
+
 function afterRender(r){
+ if(SPL&&r==='home'&&!homeOnce)splash();
  // D: 카드 진입 스태거 + 탭 아이콘 탄성
  const app=root.querySelector('.app');
  if(app){const els=[...app.children].filter(e=>!e.classList.contains('top')&&e.offsetParent!==null);
   const first=(r==='home'&&!homeOnce);if(r==='home')homeOnce=true;
-  els.forEach((e,i)=>A(e,[{opacity:0,transform:`translateY(${first?16:8}px)`},{opacity:1,transform:'none'}],{duration:first?420:260,delay:Math.min(i,5)*(first?60:40),easing:EASE.out}));}
+  els.forEach((e,i)=>A(e,[{opacity:0,transform:`translateY(${first?16:8}px)`},{opacity:1,transform:'none'}],{duration:first?(SPL?600:420):260,delay:(first?SPL:0)+Math.min(i,5)*(first?(SPL?70:60):40),easing:EASE.out}));}
  const nav=root.querySelector('.tab');if(nav){const bs=[...nav.querySelectorAll('button')],ti=bs.findIndex(b=>b.classList.contains('on')),ind=nav.querySelector('.tind');
   const g=i=>({l:bs[i].offsetLeft,w:bs[i].offsetWidth});
   if(ti>=0){const b=g(ti);ind.style.left=b.l+'px';ind.style.width=b.w+'px';
@@ -693,6 +713,9 @@ function term(){
  </div>${tabbar('learn')}`;
 }
 
+{let sk=false;try{sk=sessionStorage.getItem('splDone')==='1';sessionStorage.setItem('splDone','1')}catch(e){}
+ const h=location.hash.slice(1).split('/')[0];
+ if(S&&!RM.matches&&!sk&&(h===''||h==='home'))SPL=1900;}
 if(!location.hash)location.hash=S?'home':'start';else render();
 </script>
 </body>
