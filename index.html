@@ -166,6 +166,18 @@ h1 b{color:var(--navy)}
 .legend span{display:flex;align-items:center;gap:5px}
 .legend i{width:7px;height:7px;border-radius:50%;background:var(--navy)}
 .kind{font-size:12px;font-weight:700;border-radius:6px;padding:3px 7px;margin-left:auto;white-space:nowrap}
+/* 커리어 공고 */
+.post{padding:16px 18px;position:relative}
+.post .pco{font-size:13px;color:var(--t3);font-weight:600}
+.post .pti{font-size:16px;font-weight:700;margin:3px 0 8px;padding-right:52px;line-height:1.35}
+.post .ptg{display:flex;gap:6px;flex-wrap:wrap}
+.post .ptg span{font-size:12px;font-weight:700;border-radius:6px;padding:3px 8px;background:var(--tint);color:var(--navy)}
+.post .ptg span.k{background:#F2F4F6;color:var(--t2)}
+.post .pdd{position:absolute;right:18px;top:16px;font-size:14px;font-weight:800;color:var(--navy)}
+.post .pdd.h{color:var(--bad)}
+.post .gl{display:inline-block;text-decoration:none;margin-top:10px;font-size:13px;font-weight:700;color:var(--navy)}
+.upd{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--t3);margin:0 2px 12px}
+.upd i{width:7px;height:7px;border-radius:50%;background:var(--good)}
 /* 진로 */
 .job{cursor:pointer}
 .job .hd{display:flex;align-items:center;gap:14px}
@@ -359,14 +371,14 @@ const root=document.getElementById('root');
 function go(h){location.hash=h}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)}
 function tabbar(cur){
- const tabs=[['home','홈','home'],['learn','학습','book'],['rank','랭킹','trophy'],['cal','캘린더','cal'],['career','진로','bag']];
+ const tabs=[['rank','랭킹','trophy'],['learn','학습','book'],['home','홈','home'],['cal','캘린더','cal'],['career','커리어','bag']];
  return `<nav class="tab"><div class="tind"></div>${tabs.map(([h,n,ic])=>`<button class="${cur===h?'on':''}" onclick="go('${h}')">${ic==='home'?`<svg viewBox="0 0 24 24" fill="currentColor">${I.home}</svg>`:sv(ic)}${n}</button>`).join('')}</nav>`;
 }
 const backBar=(to,txt='')=>`<button class="back" onclick="${to?`go('${to}')`:'history.back()'}">${sv('left')}${txt}</button>`;
 function render(){
  const [r,a1]=location.hash.slice(1).split('/');
  if(!S&&r!=='start'){go('start');return}
- const V={start,home,learn,quiz:()=>quiz(a1),rank,cal,career,feedback,news,term}[r]||home;
+ const V={start,home,learn,quiz:()=>quiz(a1),rank,cal,career,guide:()=>{cMode='guide';career()},feedback,news,term}[r]||home;
  window.scrollTo(0,0);V();afterRender(r);
 }
 window.addEventListener('hashchange',render);
@@ -506,7 +518,7 @@ function home(){
   if(id==='sisa'||id==='tech'){const p=S.quiz[id+T];return`<div class="btn">${p&&p.i>0?'이어 풀기':'시작'}</div>`}
   return`<div class="btn">${id==='news'?'읽기':'보기'}</div>`};
  const subFor={sisa:'이번 주 학회 시사 · 5문제',news:'회장단 선별 3건 · 3분',tech:'밸류에이션 기초 · 5문제',term:'Cap Rate',job:'ECM은 무슨 일을 할까'};
- const route={sisa:'quiz/sisa',tech:'quiz/tech',news:'news',term:'term',job:'career'};
+ const route={sisa:'quiz/sisa',tech:'quiz/tech',news:'news',term:'term',job:'guide'};
  const rows=ranked('total');const meI=rows.findIndex(r=>r.me);
  const upc=EVENTS.filter(e=>e[0]>=T).slice(0,2);
  root.innerHTML=`<div class="app">
@@ -650,13 +662,22 @@ function cal(){
 }
 
 /* ---------- 6. 진로 ---------- */
+let cMode='post',gOpen=+(new URLSearchParams(location.search).get('open')??0);
+const POSTS=[
+ {co:'BofA Securities 서울',ti:'2027 Summer Analyst, IBD',tg:['IB','인턴'],d:'D-3',g:0},
+ {co:'미래에셋증권',ti:'IB부문 동계 인턴',tg:['IB','인턴'],d:'D-5',g:0},
+ {co:'J.P. Morgan 서울',ti:'Markets Summer Analyst',tg:['S&T','인턴'],d:'D-9',g:1},
+ {co:'Macquarie Capital Korea',ti:'Summer Intern, Advisory',tg:['IB','인턴'],d:'D-12',g:0},
+ {co:'IMM PE',ti:'투자팀 인턴',tg:['PE','인턴'],d:'D-14',g:2},
+ {co:'이지스자산운용',ti:'대체투자본부 인턴',tg:['대체투자','인턴'],d:'D-16',g:3}];
 function career(){
  const open=+(qs.get('open')??0);
- if(!dayDone().job){dayDone().job=1;save()}
- root.innerHTML=`<div class="app">
-  <div class="top"><div class="logo"><span>for</span>YFL</div>${sv('bell','icon')}</div>
-  <h1>선배들이 간 길,<br><b>직무 카드</b>로 먼저 보기</h1>
-  ${JOBS.map((j,i)=>`<div class="card job ${i===open?'open':''}">
+ if(cMode==='guide'&&!dayDone().job){dayDone().job=1;save()}
+ const seg=`<div class="seg" style="margin-bottom:16px"><button class="${cMode==='post'?'on':''}" onclick="cMode='post';career()">공고</button><button class="${cMode==='guide'?'on':''}" onclick="cMode='guide';career()">직무 가이드</button></div>`;
+ const posts=`<div class="upd"><i></i>매일 아침 자동 갱신 · 시연판은 예시 공고</div>
+  ${POSTS.map(p=>`<div class="card post"><div class="pco">${p.co}</div><div class="pti">${p.ti}</div><div class="ptg">${p.tg.map((t,i)=>`<span class="${i?'k':''}">${t}</span>`).join('')}</div><span class="pdd ${parseInt(p.d.slice(2))<=5?'h':''}">${p.d}</span><a class="gl" href="javascript:void 0" data-g="${p.g}">${JOBS[p.g].k} 직무 가이드 보기</a></div>`).join('')}
+  <div class="hint" style="text-align:center">운영판에서는 외국계, 국내 증권사, 운용사 공고를 매일 모아 마감 임박순으로 보여줘요</div>`;
+ const guide=`${JOBS.map((j,i)=>`<div class="card job ${i===gOpen?'open':''}">
    <div class="hd"><div class="ti">${sv(['chart','list','bag','home'][i])}</div><div class="tx"><div class="nm">${j.k}</div><div class="sb">${j.d}</div></div>${sv('down','chev')}</div>
    <div class="body">
     <div class="kv"><b>하는 일</b><p>${j.w}</p></div>
@@ -664,9 +685,15 @@ function career(){
     <div class="kv"><b>채용 시기</b><p>${j.t}</p></div>
     <div class="kv"><b>진입 경로</b><p>${j.r}</p></div>
    </div></div>`).join('')}
-  <div class="hint" style="text-align:center">운영판에서는 OB 인터뷰와 진로 가이드북 전체가 들어가요</div>
+  <div class="hint" style="text-align:center">운영판에서는 OB 인터뷰와 직무 가이드북 전체가 들어가요</div>`;
+ root.innerHTML=`<div class="app">
+  <div class="top"><div class="logo"><span>for</span>YFL</div>${sv('bell','icon')}</div>
+  <h1>${cMode==='post'?'지금 열린 공고,<br><b>마감 임박순</b>으로':'선배들이 간 길,<br><b>직무 카드</b>로 먼저 보기'}</h1>
+  ${seg}${cMode==='post'?posts:guide}
  </div>${tabbar('career')}`;
  root.querySelectorAll('.job').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+ root.querySelectorAll('.gl').forEach(a=>a.onclick=e=>{e.preventDefault();gOpen=+a.dataset.g;cMode='guide';career();scrollTo(0,0)});
+ gOpen=open;
 }
 
 /* ---------- 7. 피드백 ---------- */
