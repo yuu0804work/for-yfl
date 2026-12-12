@@ -370,6 +370,7 @@ const ROUTINE=[['sisa','시사 퀴즈','book'],['news','오늘의 뉴스','news'
 const root=document.getElementById('root');
 function go(h){location.hash=h}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)}
+function placeTind(){const nav=root.querySelector('.tab');if(!nav)return;const bs=[...nav.querySelectorAll('button')],ti=bs.findIndex(b=>b.classList.contains('on')),ind=nav.querySelector('.tind');if(ti<0||!ind)return;ind.style.left=bs[ti].offsetLeft+'px';ind.style.width=bs[ti].offsetWidth+'px'}
 function tabbar(cur){
  const tabs=[['rank','랭킹','trophy'],['learn','학습','book'],['home','홈','home'],['cal','캘린더','cal'],['career','커리어','bag']];
  return `<nav class="tab"><div class="tind"></div>${tabs.map(([h,n,ic])=>`<button class="${cur===h?'on':''}" onclick="go('${h}')">${ic==='home'?`<svg viewBox="0 0 24 24" fill="currentColor">${I.home}</svg>`:sv(ic)}${n}</button>`).join('')}</nav>`;
@@ -627,6 +628,7 @@ function rank(){
   <div class="rankPad"></div>
  </div>${meCard(rows,meI)}${tabbar('rank')}`;
  animRank(meI+1,rows[meI].p);
+ placeTind();
 }
 
 /* ---------- 5. 캘린더 ---------- */
@@ -694,6 +696,7 @@ function career(){
  root.querySelectorAll('.job').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
  root.querySelectorAll('.gl').forEach(a=>a.onclick=e=>{e.preventDefault();gOpen=+a.dataset.g;cMode='guide';career();scrollTo(0,0)});
  gOpen=open;
+ placeTind();
 }
 
 /* ---------- 7. 피드백 ---------- */
