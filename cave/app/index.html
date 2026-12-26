@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CAVE 앱 계획안 v1</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CAVE 앱 계획안 v1.1</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&display=swap">
 <style>
@@ -20,13 +20,14 @@ main{max-width:1040px;margin:auto;padding:0 22px 64px}section{padding-top:56px}h
 .b{background:var(--w);color:var(--g);padding:9px 14px;border-radius:11px;font-weight:700;font-size:14px;white-space:nowrap}.b.c{background:var(--s);color:var(--w)}.b:disabled{background:#ece4da;color:#a5958b;cursor:default}
 .tag{display:inline-block;background:var(--g);color:var(--d);font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:6px}.tag.x{background:#e6dcd2;color:var(--m)}
 .toast{position:absolute;left:18px;right:18px;bottom:66px;background:#2c1a1a;color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
-.qr{width:112px;height:112px;margin:12px auto 0;display:grid;grid-template-columns:repeat(11,1fr);background:#fffaf3;padding:8px;border-radius:10px}
+.qr i{aspect-ratio:1}.qr{width:112px;margin:12px auto 0;display:grid;grid-template-columns:repeat(11,1fr);background:#fffaf3;padding:8px;border-radius:10px}
 table{width:100%;border-collapse:collapse}td,th{text-align:left;vertical-align:top;padding:12px 14px 12px 0}th{color:var(--m);font-size:14px;font-weight:600}td:first-child{font-weight:700;width:38%}
 ol.f{list-style:none;padding:0;position:relative;max-width:640px}ol.f li{padding:0 0 20px 46px;position:relative}ol.f li:before{content:counter(list-item);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--w);color:var(--g);text-align:center;line-height:30px;font-weight:700}
 .two{display:grid;gap:36px}@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}h3{font-size:18px;margin-bottom:12px}p+p{margin-top:12px}.q li{margin-bottom:12px}a{color:var(--w)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 16px}.chips button{padding:8px 13px;border-radius:99px;background:var(--s);font-size:14px}.chips .on{background:var(--w);color:var(--g);font-weight:700}.amt{width:100%;font:inherit;font-size:20px;font-weight:700;padding:11px 14px;border:0;border-radius:12px;background:#f3e6d6;color:var(--i);margin:8px 0 16px}.amt:focus{outline:3px solid var(--g)}.pm{display:flex;gap:8px;margin-bottom:24px}.pm .b{flex:1;padding:13px}.v{font-weight:800;white-space:nowrap}.un{font-size:13px;color:var(--w);font-weight:700;padding:6px 0 6px 8px}
 </style></head><body>
-<header class="hero"><img src="logo.png" alt="CAVE 로고"><h1>CAVE 앱 계획안</h1><p>v1 초안. 아래 화면은 직접 눌러보실 수 있습니다.</p></header><main>
-<section><h2>눌러보는 화면</h2><p class="lead">손님 화면에서 자리를 신청한 뒤 운영진 화면으로 바꿔보세요. 신청이 바로 명단에 뜹니다. 게임 시간, 인원, 포인트 숫자는 전부 예시입니다.</p>
+<header class="hero"><img src="logo.png" alt="CAVE 로고"><h1>CAVE 앱 계획안</h1><p>v1.1 초안. 아래 화면은 직접 눌러보실 수 있습니다.</p></header><main>
+<section><h2>눌러보는 화면</h2><p class="lead">손님 화면에서 자리를 신청한 뒤 운영진 화면으로 바꿔보세요. 신청이 바로 명단에 뜨고, 포인트 탭에서 넣고 뺀 내역은 손님 화면에도 보입니다. 게임 시간, 인원, 포인트 숫자는 전부 예시입니다.</p>
 <div class="role"><button data-r="g" class="on">손님 화면</button><button data-r="s">운영진 화면</button></div>
 <div class="phone"><div class="top"><img src="logo.png" alt=""><span id="ttl"></span></div><div class="scr" id="scr"></div><div class="toast" id="toast" role="status"></div><div class="nav" id="nav"></div></div></section>
 
@@ -36,6 +37,7 @@ ol.f{list-style:none;padding:0;position:relative;max-width:640px}ol.f li{padding
 <tr><td>날짜별로 미리</td><td>일주일 치 날짜를 눌러 미리 신청</td></tr>
 <tr><td>취소가 되게</td><td>신청한 자리에서 버튼 한 번으로 취소, 남은 자리 자동 복구</td></tr>
 <tr><td>결제는 카운터에서 바로</td><td>앱 안에는 결제 없음. 카운터에서 음식, 음료를 계산하면 운영진이 포인트 적립</td></tr>
+<tr><td>포인트 넣고 빼기</td><td>운영진이 손님을 골라 금액과 사유를 넣고 처리. 언제, 누가, 왜 했는지 기록이 남고 되돌리기 가능</td></tr>
 <tr><td>고객 관리, 캘린더</td><td>방문 횟수와 포인트가 손님별로 쌓이고, 게임 날짜는 일정 탭에 표시</td></tr></table></section>
 
 <section><h2>한 가지는 바꿨습니다</h2><div class="two"><div><h3>포인트로 바인, 리바인하는 기능은 제외</h3><p>돈을 내고 받은 포인트로 바인하고 그 게임에 상금이나 시드권이 걸리면, 앱이 참가비를 걷은 기록이 됩니다.</p><p>2024년 관광진흥법 개정으로 홀덤펍의 이런 운영은 카지노업 유사행위로 금지됐습니다. 처벌은 7년 이하 징역 또는 7천만 원 이하 벌금입니다. 다른 매장 앱에 있는 기능이라고 안전한 것은 아닙니다.</p><p class="sm">참고: <a href="https://www.mcst.go.kr/kor/s_notice/press/pressView.jsp?pSeq=20835">문화체육관광부 보도자료</a>, <a href="https://magazine.hankyung.com/business/article/202402018037b">한경비즈니스</a></p></div>
@@ -45,36 +47,41 @@ ol.f{list-style:none;padding:0;position:relative;max-width:640px}ol.f li{padding
 
 <section><h2>만드는 순서</h2><table><tr><td>1. 화면 확정</td><td>이 시안을 보고 고칠 점 정리</td></tr><tr><td>2. 저장 기능</td><td>회원가입, 신청과 취소, 포인트가 실제로 저장되도록 연결. 운영진 로그인 분리</td></tr><tr><td>3. 시험 운영</td><td>운영진끼리 먼저 써보고 오류 수정</td></tr><tr><td>4. 오픈</td><td>매장에 QR 비치</td></tr><tr><td>5. 추가 기능</td><td>빔프로젝터용 블라인드 타이머, 이벤트 빙고, 알림</td></tr></table></section>
 
-<section><h2>정해주실 것</h2><ol class="q"><li>화면 느낌: 지금의 버건디와 크림색이 좋은지, 치즈처럼 더 밝은 쪽이 좋은지</li><li>게임 시간표: 요일별 게임 이름, 시작 시간, 정원</li><li>포인트 비율: 시안은 방문 100P, 구매액의 5%로 가정</li><li>취소 마감: 시작 몇 시간 전까지 받을지</li><li>운영진 화면을 쓸 사람</li></ol></section></main>
+<section><h2>정해주실 것</h2><ol class="q"><li>화면 느낌: 지금의 버건디와 크림색이 좋은지, 치즈처럼 더 밝은 쪽이 좋은지</li><li>게임 시간표: 요일별 게임 이름, 시작 시간, 정원</li><li>포인트 비율: 방문 1회, 구매액 1만 원당 몇 포인트를 줄지</li><li>취소 마감: 시작 몇 시간 전까지 받을지</li><li>운영진 화면을 쓸 사람</li></ol></section></main>
 <script>
 const $=q=>document.querySelector(q),D='일월화수목금토',days=[...Array(7)].map((_,i)=>{let d=new Date();d.setDate(d.getDate()+i);return d}),open=d=>[0,4,5,6].includes(d.getDay());
 const names=[['데일리 1부','19:30',9],['데일리 2부','22:00',4],['입문자 테이블','23:30',2]];
 const games=days.flatMap((d,i)=>open(d)?names.map((n,k)=>({id:i+'-'+k,i,n:n[0],t:n[1],c:n[2],me:false,in:false})):[]);
-let role='g',tab=0,day=days.findIndex(open),pt=1200,visit=3;
+let role='g',tab=0,day=days.findIndex(open),C=[{n:'케이브손님',p:1200,v:3},{n:'스페이드',p:3400,v:8},{n:'홍제주민',p:500,v:1}],sel=0,amt='',why='',L=[{c:0,a:1000,w:'음식/음료 구매',t:'어제 21:10'},{c:0,a:100,w:'방문',t:'어제 19:20'}];
+const IN=['방문','음식/음료 구매','생일/이벤트','정정'],OUT=['메뉴 교환','정정'],ALL=[...new Set([...IN,...OUT])];
+function add(c,a,w,x){C[c].p+=a;const d=new Date();const e={c,a,w,t:'오늘 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),...x};L.unshift(e);return e}
+const sg=a=>(a>0?'+':'-')+f(Math.abs(a))+'P';
+const hist=(c,u)=>L.map((e,i)=>e.c!=c?'':`<div class="row"><div><b>${e.w}</b><span class="sm">${e.t}${u?', 운영진 A':''}${e.un?', 되돌림':''}</span></div><span class="v">${sg(e.a)}</span>${u&&!e.un&&!e.rv?`<button class="un" data-u="${i}">되돌리기</button>`:''}</div>`).join('')||'<p class="sm">내역이 없습니다.</p>';
 const tabs={g:['홈','일정','메뉴','내 정보'],s:['신청 명단','포인트','일정 관리']},menu=[['소프트드링크',2000],['기본 안주',2000],['라면',3000],['상그리아',3000],['정글주스',3000]];
 const dl=d=>`${d.getMonth()+1}/${d.getDate()}(${D[d.getDay()]})`,f=n=>n.toLocaleString();
 function say(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(say.x);say.x=setTimeout(()=>t.classList.remove('on'),1800)}
 const week=()=>`<div class="wk">${days.map((d,i)=>`<button data-day="${i}" class="${i==day?'on':open(d)?'':'off'}">${D[d.getDay()]}<b>${d.getDate()}</b></button>`).join('')}</div>`;
 const row=g=>{const full=g.c>=10&&!g.me;return `<div class="row"><div><b>${g.n}</b><span class="tag ${full?'x':''}">${full?'마감':g.me?'신청됨':'접수 중'}</span><span class="sm">${dl(days[g.i])} ${g.t}, ${g.c}/10명</span></div><button class="b ${g.me?'c':''}" data-g="${g.id}" ${full||g.in?'disabled':''}>${g.in?'입장 완료':g.me?'취소':'신청'}</button></div>`};
-function qr(){let s='';for(let i=0;i<121;i++){const x=i%11,y=i/11|0,c=(a,b)=>x>=a&&x<a+3&&y>=b&&y<b+3;s+=`<i style="background:${c(0,0)||c(8,0)||c(0,8)||(i*7+y*3)%5<2?'#3b0c14':'transparent'}"></i>`}return `<div class="qr" aria-label="예시 QR">${s}</div>`}
+function qr(){let s='';for(let i=0;i<121;i++){const x=i%11,y=i/11|0,c=(a,b)=>x>=a&&x<a+3&&y>=b&&y<b+3;s+=`<i style="background:${c(0,0)||c(8,0)||c(0,8)||!(x<4&&y<4||x>6&&y<4||x<4&&y>6)&&Math.abs(Math.sin(i*12.9898)*43758.5453)%1<.5?'#3b0c14':'transparent'}"></i>`}return `<div class="qr" aria-label="예시 QR">${s}</div>`}
 function view(){const mine=games.filter(g=>g.me),list=games.filter(g=>g.i==day);
 if(role=='g')return[
 ()=>`<div class="card"><b style="font-size:18px">CAVE 홍제</b><br><span class="sm">홍제역 3번 출구 앞 1분<br>목금토일 저녁 7시부터</span></div><div class="t">내 신청</div>${mine.length?mine.map(row).join(''):'<p class="sm">아직 신청한 게임이 없습니다. 일정에서 골라보세요.</p>'}<div class="t" style="margin-top:22px">가장 가까운 게임</div>${games.filter(g=>!g.me).slice(0,3).map(row).join('')}`,
 ()=>week()+`<div class="t">${dl(days[day])} 게임</div>`+(list.map(row).join('')||'<p class="sm">쉬는 날입니다.</p>'),
-()=>`<div class="t">포인트로 바꾸기</div><p class="sm">보유 ${f(pt)}P</p>`+menu.map((m,i)=>`<div class="row"><div><b>${m[0]}</b><span class="sm">${f(m[1])}원</span></div><button class="b" data-m="${i}" ${pt<m[1]?'disabled':''}>${f(m[1])}P</button></div>`).join(''),
-()=>`<div class="card"><span class="sm">케이브손님 님</span><b class="n">${f(pt)}P</b><span class="sm">방문 ${visit}회</span>${qr()}</div><div class="t">포인트 안내</div><p class="sm">방문하거나 음식, 음료를 구매하면 쌓입니다. CAVE 메뉴로만 바꿀 수 있고 게임 참가에는 쓰지 않습니다.</p>`][tab]();
+()=>`<div class="t">포인트로 바꾸기</div><p class="sm">보유 ${f(C[0].p)}P. 교환은 카운터에서 말씀해 주세요.</p>`+menu.map((m,i)=>`<div class="row"><div><b>${m[0]}</b><span class="sm">${f(m[1])}원</span></div><span class="tag ${C[0].p<m[1]?'x':''}">${C[0].p<m[1]?'포인트 부족':'교환 가능'}</span><span class="v">${f(m[1])}P</span></div>`).join(''),
+()=>`<div class="card"><span class="sm">케이브손님 님</span><b class="n">${f(C[0].p)}P</b><span class="sm">방문 ${C[0].v}회</span>${qr()}</div><div class="t">포인트 내역</div>${hist(0)}<div class="t" style="margin-top:18px">포인트 안내</div><p class="sm">방문하거나 음식, 음료를 구매하면 쌓입니다. CAVE 메뉴로만 바꿀 수 있고 게임 참가에는 쓰지 않습니다.</p>`][tab]();
 return[
-()=>week()+(list.map(g=>`<div class="t">${g.t} ${g.n} <span class="sm">${g.c}/10명</span></div>${g.me?`<div class="row"><div><b>케이브손님</b><span class="sm">방문 ${visit}회</span></div><button class="b" data-in="${g.id}" ${g.in?'disabled':''}>${g.in?'입장 완료':'방문 체크'}</button></div>`:''}<p class="sm" style="margin-bottom:18px">${g.me?'그 외 ':''}예시 손님 ${g.c-(g.me?1:0)}명</p>`).join('')||'<p class="sm">쉬는 날입니다.</p>'),
-()=>`<div class="card"><span class="sm">케이브손님, 방문 ${visit}회</span><b class="n">${f(pt)}P</b></div><div class="t">카운터 결제액 적립</div><p class="sm">음식, 음료 금액만 적립합니다.</p>${[5000,10000,30000].map(a=>`<div class="row"><div><b>${f(a)}원 구매</b></div><button class="b" data-a="${a}">+${f(a*.05)}P</button></div>`).join('')}`,
+()=>week()+(list.map(g=>`<div class="t">${g.t} ${g.n} <span class="sm">${g.c}/10명</span></div>${g.me?`<div class="row"><div><b>케이브손님</b><span class="sm">방문 ${C[0].v}회</span></div><button class="b" data-in="${g.id}" ${g.in?'disabled':''}>${g.in?'입장 완료':'방문 체크'}</button></div>`:''}<p class="sm" style="margin-bottom:18px">${g.me?'그 외 ':''}예시 손님 ${g.c-(g.me?1:0)}명</p>`).join('')||'<p class="sm">쉬는 날입니다.</p>'),
+()=>`<div class="t">손님 선택</div><div class="chips">${C.map((c,i)=>`<button data-c="${i}" class="${i==sel?'on':''}">${c.n}</button>`).join('')}</div><div class="card"><span class="sm">${C[sel].n}, 방문 ${C[sel].v}회</span><b class="n">${f(C[sel].p)}P</b></div><label class="t" for="amt">포인트</label><input class="amt" id="amt" inputmode="numeric" maxlength="7" placeholder="예: 500" value="${amt}"><div class="t">사유</div><div class="chips">${ALL.map(w=>`<button data-w="${w}" class="${w==why?'on':''}">${w}</button>`).join('')}</div><div class="pm"><button class="b" data-p="1">넣기</button><button class="b c" data-p="-1">빼기</button></div><div class="t">기록</div>${hist(sel,1)}`,
 ()=>week()+`<div class="t">${dl(days[day])} 등록된 게임</div>`+(list.map(g=>`<div class="row"><div><b>${g.n}</b><span class="sm">${g.t}, 정원 10명</span></div><button class="b c" data-e="1">수정</button></div>`).join('')||'<p class="sm">쉬는 날입니다.</p>')+'<button class="b" data-e="1" style="width:100%;margin-top:12px;padding:13px">게임 추가</button>'][tab]()}
 function draw(top){$('#ttl').textContent=tabs[role][tab];const s=$('#scr'),y=s.scrollTop;s.innerHTML=view();s.scrollTop=top?0:y;$('#nav').innerHTML=tabs[role].map((t,i)=>`<button data-t="${i}" class="${i==tab?'on':''}">${t}</button>`).join('');document.querySelectorAll('.role button').forEach(b=>b.classList.toggle('on',b.dataset.r==role))}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;let top=false;
 if(d.r){role=d.r;tab=0;const m=games.find(g=>g.me);if(m)day=m.i;top=true}
 else if(d.t){tab=+d.t;top=true}else if(d.day)day=+d.day;
 else if(d.g){const g=games.find(g=>g.id==d.g);g.me=!g.me;g.c+=g.me?1:-1;say(g.me?'자리를 신청했습니다':'신청을 취소했습니다')}
-else if(d.in){const g=games.find(g=>g.id==d.in);g.in=true;visit++;pt+=100;say('방문 체크 완료, 100P 적립')}
-else if(d.a){pt+=d.a*.05;say(f(d.a*.05)+'P를 적립했습니다')}
-else if(d.m){pt-=menu[d.m][1];say(menu[d.m][0]+' 교환 완료')}
+else if(d.in){const g=games.find(g=>g.id==d.in);g.in=true;C[0].v++;add(0,100,'방문');say('방문 체크 완료, 100P 적립')}
+else if(d.c)sel=+d.c;else if(d.w)why=d.w;
+else if(d.p){const n=+amt,k=+d.p;if(!n)say('포인트를 입력해 주세요');else if(!why)say('사유를 골라주세요');else if(!(k>0?IN:OUT).includes(why))say(`'${why}' 사유로는 ${k>0?'넣을':'뺄'} 수 없습니다`);else if(k<0&&C[sel].p<n)say('잔액이 부족합니다');else{add(sel,k*n,why);say(sg(k*n)+' 처리했습니다');amt='';why=''}}
+else if(d.u){const e=L[d.u];if(C[e.c].p-e.a<0)say('잔액이 부족해 되돌릴 수 없습니다');else{e.un=1;add(e.c,-e.a,'되돌리기',{rv:1});say('되돌렸습니다')}}
 else if(d.e)say('시안에서는 동작하지 않습니다');
-draw(top)});draw(true);
+draw(top)});document.addEventListener('input',e=>{if(e.target.id=='amt')amt=e.target.value=e.target.value.replace(/\D/g,'')});draw(true);
 </script></body></html>
