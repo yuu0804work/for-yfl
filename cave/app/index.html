@@ -1,87 +1,109 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CAVE 앱 계획안 v1.1</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CAVE 앱 계획안 v1.2</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&display=swap">
 <style>
-:root{--w:#5a141e;--d:#3b0c14;--g:#ecce94;--p:#f7efe4;--i:#2c1a1a;--m:#806a62;--s:#eadccb}
+:root{--k:#0d0a0a;--k2:#1b1414;--k3:#2b1f1f;--w:#6d1826;--g:#ecce94;--t:#f3e7da;--m:#ae9a8d;color-scheme:dark}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-body{font-family:Pretendard,"Malgun Gothic",sans-serif;color:var(--i);background:var(--p);line-height:1.6;word-break:keep-all;font-size:16px}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button:focus-visible{outline:3px solid var(--g);outline-offset:2px}
-h1,h2{font-family:"Nanum Myeongjo",serif;font-weight:800;line-height:1.35}
-.hero{background:var(--w);color:var(--g);padding:48px 24px 40px;text-align:center}.hero img{width:120px}.hero h1{font-size:30px;margin:22px 0 8px}.hero p{color:#f3e2d2}
-main{max-width:1040px;margin:auto;padding:0 22px 64px}section{padding-top:56px}h2{font-size:25px;color:var(--w);margin-bottom:8px}.lead{color:var(--m);max-width:620px;margin-bottom:22px}
-.role{display:flex;gap:8px;justify-content:center;margin-bottom:16px}.role button{padding:9px 20px;border-radius:99px;background:var(--s);font-weight:600}.role .on{background:var(--w);color:var(--g)}
-.phone{width:100%;max-width:380px;height:680px;margin:auto;background:#fffaf3;border-radius:30px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 46px #3b0c1440;position:relative}
-.top{background:var(--w);color:var(--g);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;font-weight:700}.top img{height:34px}
-.scr{flex:1;overflow:auto;padding:18px 18px 28px;font-size:15px}.nav{display:flex;background:#f3e6d6}.nav button{flex:1;padding:13px 0 15px;font-size:14px;color:var(--m)}.nav .on{color:var(--w);font-weight:800}
-.card{background:var(--w);color:#f7e8d6;border-radius:18px;padding:18px;margin-bottom:20px}.card b.n{font-size:28px;color:var(--g);display:block;line-height:1.3}
-.t{font-weight:800;font-size:17px;margin:4px 0 10px}.sm{font-size:13px;color:var(--m)}.card .sm{color:#e2c4b4}
-.wk{display:flex;gap:5px;margin-bottom:18px}.wk button{flex:1;padding:8px 0;border-radius:12px;font-size:12px;line-height:1.4}.wk b{display:block;font-size:17px}.wk .off{color:#bba79b}.wk .on{background:var(--w);color:var(--g)}
-.row{display:flex;align-items:center;gap:12px;padding:11px 0}.row>div{flex:1;min-width:0}.row b{display:block}
-.b{background:var(--w);color:var(--g);padding:9px 14px;border-radius:11px;font-weight:700;font-size:14px;white-space:nowrap}.b.c{background:var(--s);color:var(--w)}.b:disabled{background:#ece4da;color:#a5958b;cursor:default}
-.tag{display:inline-block;background:var(--g);color:var(--d);font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:6px}.tag.x{background:#e6dcd2;color:var(--m)}
-.toast{position:absolute;left:18px;right:18px;bottom:66px;background:#2c1a1a;color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
-.qr i{aspect-ratio:1}.qr{width:112px;margin:12px auto 0;display:grid;grid-template-columns:repeat(11,1fr);background:#fffaf3;padding:8px;border-radius:10px}
-table{width:100%;border-collapse:collapse}td,th{text-align:left;vertical-align:top;padding:12px 14px 12px 0}th{color:var(--m);font-size:14px;font-weight:600}td:first-child{font-weight:700;width:38%}
-ol.f{list-style:none;padding:0;position:relative;max-width:640px}ol.f li{padding:0 0 20px 46px;position:relative}ol.f li:before{content:counter(list-item);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--w);color:var(--g);text-align:center;line-height:30px;font-weight:700}
-.two{display:grid;gap:36px}@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}h3{font-size:18px;margin-bottom:12px}p+p{margin-top:12px}.q li{margin-bottom:12px}a{color:var(--w)}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 16px}.chips button{padding:8px 13px;border-radius:99px;background:var(--s);font-size:14px}.chips .on{background:var(--w);color:var(--g);font-weight:700}.amt{width:100%;font:inherit;font-size:20px;font-weight:700;padding:11px 14px;border:0;border-radius:12px;background:#f3e6d6;color:var(--i);margin:8px 0 16px}.amt:focus{outline:3px solid var(--g)}.pm{display:flex;gap:8px;margin-bottom:24px}.pm .b{flex:1;padding:13px}.v{font-weight:800;white-space:nowrap}.un{font-size:13px;color:var(--w);font-weight:700;padding:6px 0 6px 8px}
+body{font-family:Pretendard,"Malgun Gothic",sans-serif;color:var(--t);background:#171010;line-height:1.6;word-break:keep-all;font-size:16px}
+button,input{font:inherit;color:inherit;border:0;background:none}button{cursor:pointer}button:focus-visible,input:focus{outline:2px solid var(--g);outline-offset:1px}
+h1,h2{font-family:"Nanum Myeongjo",serif;font-weight:800;line-height:1.35;color:var(--g)}
+.hero{padding:40px 24px 0;text-align:center}.hero img{width:104px}h1{font-size:28px;margin:18px 0 6px}.hero p,.lead{color:var(--m)}
+main{max-width:900px;margin:auto;padding:0 20px 64px}section{padding-top:52px}h2{font-size:24px;margin-bottom:8px}.lead{margin-bottom:20px}
+.role{display:flex;gap:8px;justify-content:center;margin:26px 0 16px}.role button{padding:9px 20px;border-radius:99px;background:var(--k3);font-weight:600}.role .on{background:var(--g);color:#2a0b10}
+.phone{width:100%;max-width:390px;height:720px;margin:auto;background:var(--k);border-radius:30px;overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:0 20px 60px #000a}
+.top{padding:14px 20px;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--g)}.top img{height:36px}
+.scr{flex:1;overflow:auto;padding:6px 18px 28px;font-size:15px;scrollbar-width:none}.scr::-webkit-scrollbar{display:none}
+.nav{display:flex;background:var(--k2)}.nav button{flex:1;padding:14px 0 16px;font-size:13.5px;color:var(--m);position:relative}.nav .on{color:var(--g);font-weight:800}.bd{position:absolute;top:6px;right:12%;background:#c93a4e;color:#fff;border-radius:9px;font-size:11px;min-width:18px;line-height:18px;font-weight:700}
+.card{background:linear-gradient(150deg,#7d1d2d,#480f19);border-radius:20px;padding:18px;margin-bottom:14px}.card.d{background:var(--k2)}.n{font-size:30px;color:var(--g);font-weight:800;line-height:1.3}
+.t{font-weight:800;font-size:17px;margin:20px 0 8px;display:block}.sm{font-size:13px;color:var(--m)}.card .sm{color:#dcbfae}.card.d .sm{color:var(--m)}
+.sp{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0}.row>div{flex:1;min-width:0}.row b{display:block}
+.b{background:var(--w);color:var(--g);padding:9px 14px;border-radius:11px;font-weight:700;font-size:14px;white-space:nowrap}.b.c{background:var(--k3);color:var(--t)}.b.y{background:var(--g);color:#2a0b10}.b:disabled{background:#221a1a;color:#7d6d65;cursor:default}
+.tag{display:inline-block;background:var(--g);color:#2a0b10;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:6px}.tag.x{background:var(--k3);color:var(--m)}
+.clk{font-size:52px;font-weight:800;line-height:1.1;color:var(--g);font-variant-numeric:tabular-nums}.st{display:flex;gap:8px;margin-top:14px}.st div{flex:1}.st b{display:block;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px}.chips button{padding:8px 13px;border-radius:99px;background:var(--k3);font-size:14px}.chips .on{background:var(--g);color:#2a0b10;font-weight:700}
+.in{width:100%;font-weight:700;padding:11px 14px;border-radius:12px;background:var(--k3);margin-bottom:8px}.two{display:flex;gap:8px}.two>*{flex:1;min-width:0}.two .b{padding:13px 6px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;margin-bottom:6px}.cal button{height:42px;border-radius:12px;line-height:1.2;position:relative}.cal .no{color:#76675f}.cal .on{background:var(--w);color:var(--g);font-weight:800}.cal .g:after{content:"";position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--g)}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:14px;text-align:center;margin:14px 0 18px}.pod i{display:grid;place-items:center;font-style:normal;font-weight:800;border-radius:50%;width:66px;height:66px;margin:0 auto 6px;background:var(--k3);font-size:22px}.pod .f i{width:90px;height:90px;background:var(--w);color:var(--g);font-size:32px}
+.v{font-weight:800;white-space:nowrap}.un{font-size:13px;color:var(--g);font-weight:700;padding:6px 0 6px 6px}
+.toast{position:absolute;left:18px;right:18px;bottom:70px;background:var(--g);color:#2a0b10;font-weight:700;padding:11px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
+.qr{width:150px;margin:14px auto 2px;display:grid;grid-template-columns:repeat(11,1fr);background:#fff8ee;padding:10px;border-radius:12px}.qr i{aspect-ratio:1}
+table{width:100%;border-collapse:collapse}td{vertical-align:top;padding:11px 14px 11px 0}td:first-child{font-weight:700;width:34%;color:var(--g)}ol{padding-left:22px}li{margin-bottom:10px}a{color:var(--g)}p+p{margin-top:10px}
 </style></head><body>
-<header class="hero"><img src="logo.png" alt="CAVE 로고"><h1>CAVE 앱 계획안</h1><p>v1.1 초안. 아래 화면은 직접 눌러보실 수 있습니다.</p></header><main>
-<section><h2>눌러보는 화면</h2><p class="lead">손님 화면에서 자리를 신청한 뒤 운영진 화면으로 바꿔보세요. 신청이 바로 명단에 뜨고, 포인트 탭에서 넣고 뺀 내역은 손님 화면에도 보입니다. 게임 시간, 인원, 포인트 숫자는 전부 예시입니다.</p>
-<div class="role"><button data-r="g" class="on">손님 화면</button><button data-r="s">운영진 화면</button></div>
-<div class="phone"><div class="top"><img src="logo.png" alt=""><span id="ttl"></span></div><div class="scr" id="scr"></div><div class="toast" id="toast" role="status"></div><div class="nav" id="nav"></div></div></section>
-
-<section><h2>대화 내용을 이렇게 반영했습니다</h2><table><tr><th>나온 얘기</th><th>앱에서는</th></tr>
-<tr><td>치즈처럼 보기 쉽게</td><td>매장 정보를 맨 위에, 게임은 목록으로. 접수 상태와 버튼이 한 줄에 보이는 구조. 색과 로고는 CAVE 것으로</td></tr>
-<tr><td>손님이 알아서 신청</td><td>날짜와 게임을 골라 직접 자리 신청. 운영진에게 말하지 않아도 명단에 등록</td></tr>
-<tr><td>날짜별로 미리</td><td>일주일 치 날짜를 눌러 미리 신청</td></tr>
-<tr><td>취소가 되게</td><td>신청한 자리에서 버튼 한 번으로 취소, 남은 자리 자동 복구</td></tr>
-<tr><td>결제는 카운터에서 바로</td><td>앱 안에는 결제 없음. 카운터에서 음식, 음료를 계산하면 운영진이 포인트 적립</td></tr>
-<tr><td>포인트 넣고 빼기</td><td>운영진이 손님을 골라 금액과 사유를 넣고 처리. 언제, 누가, 왜 했는지 기록이 남고 되돌리기 가능</td></tr>
-<tr><td>고객 관리, 캘린더</td><td>방문 횟수와 포인트가 손님별로 쌓이고, 게임 날짜는 일정 탭에 표시</td></tr></table></section>
-
-<section><h2>한 가지는 바꿨습니다</h2><div class="two"><div><h3>포인트로 바인, 리바인하는 기능은 제외</h3><p>돈을 내고 받은 포인트로 바인하고 그 게임에 상금이나 시드권이 걸리면, 앱이 참가비를 걷은 기록이 됩니다.</p><p>2024년 관광진흥법 개정으로 홀덤펍의 이런 운영은 카지노업 유사행위로 금지됐습니다. 처벌은 7년 이하 징역 또는 7천만 원 이하 벌금입니다. 다른 매장 앱에 있는 기능이라고 안전한 것은 아닙니다.</p><p class="sm">참고: <a href="https://www.mcst.go.kr/kor/s_notice/press/pressView.jsp?pSeq=20835">문화체육관광부 보도자료</a>, <a href="https://magazine.hankyung.com/business/article/202402018037b">한경비즈니스</a></p></div>
-<div><h3>대신 이렇게 씁니다</h3><p>자리 신청은 무료 예약입니다. 포인트와 연결하지 않습니다.</p><p>포인트는 방문과 음식, 음료 구매로만 쌓이고 CAVE 메뉴로만 바꿀 수 있습니다. 충전, 현금 교환, 손님끼리 주고받기는 없습니다.</p><p>게임 운영 방식 자체는 오픈 전에 변호사 확인을 권합니다.</p></div></div></section>
-
-<section><h2>손님이 쓰는 순서</h2><ol class="f"><li>QR이나 링크로 접속. 앱스토어 설치 없이 홈 화면에 추가</li><li>닉네임과 전화번호로 가입, 개인정보 동의</li><li>날짜를 고르고 원하는 게임에 자리 신청</li><li>매장에서 내 QR을 보여주면 방문 체크</li><li>카운터에서 음료를 계산하고 포인트 적립</li><li>모인 포인트로 음료나 안주 교환</li></ol></section>
-
-<section><h2>만드는 순서</h2><table><tr><td>1. 화면 확정</td><td>이 시안을 보고 고칠 점 정리</td></tr><tr><td>2. 저장 기능</td><td>회원가입, 신청과 취소, 포인트가 실제로 저장되도록 연결. 운영진 로그인 분리</td></tr><tr><td>3. 시험 운영</td><td>운영진끼리 먼저 써보고 오류 수정</td></tr><tr><td>4. 오픈</td><td>매장에 QR 비치</td></tr><tr><td>5. 추가 기능</td><td>빔프로젝터용 블라인드 타이머, 이벤트 빙고, 알림</td></tr></table></section>
-
-<section><h2>정해주실 것</h2><ol class="q"><li>화면 느낌: 지금의 버건디와 크림색이 좋은지, 치즈처럼 더 밝은 쪽이 좋은지</li><li>게임 시간표: 요일별 게임 이름, 시작 시간, 정원</li><li>포인트 비율: 방문 1회, 구매액 1만 원당 몇 포인트를 줄지</li><li>취소 마감: 시작 몇 시간 전까지 받을지</li><li>운영진 화면을 쓸 사람</li></ol></section></main>
+<header class="hero"><img src="logo.png" alt="CAVE 로고"><h1>CAVE 앱 계획안</h1><p>v1.2, 직접 눌러볼 수 있는 시안</p></header><main>
+<div class="role"><button data-r="g">손님 화면</button><button data-r="s">운영진 화면</button></div>
+<div class="phone"><div class="top"><img src="logo.png" alt=""><span id="ttl"></span></div><div class="scr" id="scr"></div><div class="toast" id="toast" role="status"></div><div class="nav" id="nav"></div></div>
+<section><h2>이렇게 눌러보세요</h2><ol><li>손님 화면 홈에서 직원 호출을 누르고 운영진 화면으로 바꾸면 현황에 바로 뜹니다.</li><li>손님 홈에서 참가 요청을 누르고, 운영진 현황에서 착석 확인과 탈락 처리를 눌러보세요. 남은 인원이 자동으로 바뀝니다.</li><li>운영진 현황에서 레벨이나 인원을 바꾸면 손님 홈에도 똑같이 바뀝니다.</li><li>운영진 일정에서 게임을 추가하면 손님 달력에 점이 생깁니다.</li></ol><p class="sm">손님 이름, 게임 시간, 블라인드, 점수는 전부 예시입니다. 새로고침하면 처음으로 돌아갑니다.</p></section>
+<section><h2>v1.2에 들어간 것</h2><table>
+<tr><td>홈</td><td>내 포인트와 QR, 진행 중인 게임, 직원 호출, 내 신청</td></tr>
+<tr><td>진행 현황</td><td>운영진이 레벨, 시간, 남은 인원, 등록 마감을 조작하면 손님 화면에 반영</td></tr>
+<tr><td>게임 흐름</td><td>참가 요청, 착석 확인, 탈락 순서로 표시. 자리만 관리하며 참가비는 다루지 않음</td></tr>
+<tr><td>랭킹</td><td>월간과 시즌 순위. 기록용이며 포인트나 이용권으로 바꿀 수 없음</td></tr>
+<tr><td>포인트 내역</td><td>전체, 적립, 사용으로 구분. 운영진은 넣기, 빼기, 되돌리기</td></tr>
+<tr><td>월 달력</td><td>운영진이 게임을 추가, 수정, 삭제</td></tr>
+<tr><td>직원 호출</td><td>손을 들지 않고 테이블 번호와 용건을 보냄. 참가비나 포인트는 오가지 않음</td></tr></table></section>
+<section><h2>실제로 쓰려면</h2><p>지금은 한 화면 안에서만 움직이는 시안입니다. 여러 사람의 폰에서 실시간으로 맞추려면 데이터를 저장하는 서버와 운영진 로그인을 연결해야 합니다.</p><p>손님 이름과 번호를 저장하므로 개인정보 동의 화면도 함께 넣습니다.</p></section></main>
 <script>
-const $=q=>document.querySelector(q),D='일월화수목금토',days=[...Array(7)].map((_,i)=>{let d=new Date();d.setDate(d.getDate()+i);return d}),open=d=>[0,4,5,6].includes(d.getDay());
-const names=[['데일리 1부','19:30',9],['데일리 2부','22:00',4],['입문자 테이블','23:30',2]];
-const games=days.flatMap((d,i)=>open(d)?names.map((n,k)=>({id:i+'-'+k,i,n:n[0],t:n[1],c:n[2],me:false,in:false})):[]);
-let role='g',tab=0,day=days.findIndex(open),C=[{n:'케이브손님',p:1200,v:3},{n:'스페이드',p:3400,v:8},{n:'홍제주민',p:500,v:1}],sel=0,amt='',why='',L=[{c:0,a:1000,w:'음식/음료 구매',t:'어제 21:10'},{c:0,a:100,w:'방문',t:'어제 19:20'}];
-const IN=['방문','음식/음료 구매','생일/이벤트','정정'],OUT=['메뉴 교환','정정'],ALL=[...new Set([...IN,...OUT])];
-function add(c,a,w,x){C[c].p+=a;const d=new Date();const e={c,a,w,t:'오늘 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),...x};L.unshift(e);return e}
-const sg=a=>(a>0?'+':'-')+f(Math.abs(a))+'P';
-const hist=(c,u)=>L.map((e,i)=>e.c!=c?'':`<div class="row"><div><b>${e.w}</b><span class="sm">${e.t}${u?', 운영진 A':''}${e.un?', 되돌림':''}</span></div><span class="v">${sg(e.a)}</span>${u&&!e.un&&!e.rv?`<button class="un" data-u="${i}">되돌리기</button>`:''}</div>`).join('')||'<p class="sm">내역이 없습니다.</p>';
-const tabs={g:['홈','일정','메뉴','내 정보'],s:['신청 명단','포인트','일정 관리']},menu=[['소프트드링크',2000],['기본 안주',2000],['라면',3000],['상그리아',3000],['정글주스',3000]];
-const dl=d=>`${d.getMonth()+1}/${d.getDate()}(${D[d.getDay()]})`,f=n=>n.toLocaleString();
+const $=q=>document.querySelector(q),D='일월화수목금토',P2=n=>String(n).padStart(2,'0'),f=n=>n.toLocaleString(),now=new Date(),key=d=>d.getFullYear()+'-'+P2(d.getMonth()+1)+'-'+P2(d.getDate()),TD=key(now);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let id=0,G=[];const mk=(d,n,t,cap,c)=>({id:++id,d,n,t,cap,c,me:false,in:false});
+for(let i=0;i<60;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if([0,4,5,6].includes(d.getDay()))G.push(mk(key(d),'데일리 1부','19:30',10,i<7?9:3),mk(key(d),'데일리 2부','22:00',10,i<7?4:0))}
+let C=[['케이브손님',1200,3,120,310],['스페이드',3400,8,240,720],['홍제주민',500,1,40,40],['리버요정',900,5,180,560],['올빼미',2100,6,200,480],['초보탈출',300,2,60,90]].map(a=>({n:a[0],p:a[1],v:a[2],m:a[3],s:a[4]}));
+let L=[{c:0,a:1000,w:'음식/음료 구매',t:'어제 21:10'},{c:0,a:-2000,w:'메뉴 교환',t:'어제 20:40'},{c:0,a:100,w:'방문',t:'어제 19:20'}];
+let role='g',tab=0,day=(G.find(g=>g.d>=TD)||{d:TD}).d,mo=new Date(+day.slice(0,4),day.slice(5,7)-1,1),qrOn=false,fl=0,per='m',sel=0,amt='',why='',tbl=1,calls=[],F={id:0,n:'',t:'19:30',cap:'10'},del=0;
+const B=[[100,200],[200,400],[300,600],[400,800],[500,1000],[600,1200],[800,1600],[1000,2000],[1500,3000],[2000,4000]],LV=420;
+let V={n:'데일리 1부',lv:3,sec:252,run:true,left:8,all:10,reg:true};
+let J=[{n:'스페이드',s:1,t:'19:20'},{n:'올빼미',s:1,t:'19:24'},{n:'리버요정',s:2,t:'19:25'}];const ST=['요청 중','착석','탈락'];
+const IN=['방문','음식/음료 구매','생일/이벤트','정정'],OUT=['메뉴 교환','정정'],ALL=[...new Set([...IN,...OUT])],W=['자리 안내','음료 주문','계산','기타'],menu=[['소프트드링크',2000],['기본 안주',2000],['라면',3000],['상그리아',3000],['정글주스',3000]];
+const tabs={g:['홈','일정','랭킹','메뉴','내 정보'],s:['현황','명단','포인트','일정','랭킹']};
+const hm=()=>{const d=new Date();return P2(d.getHours())+':'+P2(d.getMinutes())},dl=k=>{const d=new Date(k+'T00:00');return `${d.getMonth()+1}/${d.getDate()}(${D[d.getDay()]})`},sg=a=>(a>0?'+':'-')+f(Math.abs(a))+'P',ms=()=>P2(V.sec/60|0)+':'+P2(V.sec%60);
 function say(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(say.x);say.x=setTimeout(()=>t.classList.remove('on'),1800)}
-const week=()=>`<div class="wk">${days.map((d,i)=>`<button data-day="${i}" class="${i==day?'on':open(d)?'':'off'}">${D[d.getDay()]}<b>${d.getDate()}</b></button>`).join('')}</div>`;
-const row=g=>{const full=g.c>=10&&!g.me;return `<div class="row"><div><b>${g.n}</b><span class="tag ${full?'x':''}">${full?'마감':g.me?'신청됨':'접수 중'}</span><span class="sm">${dl(days[g.i])} ${g.t}, ${g.c}/10명</span></div><button class="b ${g.me?'c':''}" data-g="${g.id}" ${full||g.in?'disabled':''}>${g.in?'입장 완료':g.me?'취소':'신청'}</button></div>`};
-function qr(){let s='';for(let i=0;i<121;i++){const x=i%11,y=i/11|0,c=(a,b)=>x>=a&&x<a+3&&y>=b&&y<b+3;s+=`<i style="background:${c(0,0)||c(8,0)||c(0,8)||!(x<4&&y<4||x>6&&y<4||x<4&&y>6)&&Math.abs(Math.sin(i*12.9898)*43758.5453)%1<.5?'#3b0c14':'transparent'}"></i>`}return `<div class="qr" aria-label="예시 QR">${s}</div>`}
-function view(){const mine=games.filter(g=>g.me),list=games.filter(g=>g.i==day);
-if(role=='g')return[
-()=>`<div class="card"><b style="font-size:18px">CAVE 홍제</b><br><span class="sm">홍제역 3번 출구 앞 1분<br>목금토일 저녁 7시부터</span></div><div class="t">내 신청</div>${mine.length?mine.map(row).join(''):'<p class="sm">아직 신청한 게임이 없습니다. 일정에서 골라보세요.</p>'}<div class="t" style="margin-top:22px">가장 가까운 게임</div>${games.filter(g=>!g.me).slice(0,3).map(row).join('')}`,
-()=>week()+`<div class="t">${dl(days[day])} 게임</div>`+(list.map(row).join('')||'<p class="sm">쉬는 날입니다.</p>'),
-()=>`<div class="t">포인트로 바꾸기</div><p class="sm">보유 ${f(C[0].p)}P. 교환은 카운터에서 말씀해 주세요.</p>`+menu.map((m,i)=>`<div class="row"><div><b>${m[0]}</b><span class="sm">${f(m[1])}원</span></div><span class="tag ${C[0].p<m[1]?'x':''}">${C[0].p<m[1]?'포인트 부족':'교환 가능'}</span><span class="v">${f(m[1])}P</span></div>`).join(''),
-()=>`<div class="card"><span class="sm">케이브손님 님</span><b class="n">${f(C[0].p)}P</b><span class="sm">방문 ${C[0].v}회</span>${qr()}</div><div class="t">포인트 내역</div>${hist(0)}<div class="t" style="margin-top:18px">포인트 안내</div><p class="sm">방문하거나 음식, 음료를 구매하면 쌓입니다. CAVE 메뉴로만 바꿀 수 있고 게임 참가에는 쓰지 않습니다.</p>`][tab]();
-return[
-()=>week()+(list.map(g=>`<div class="t">${g.t} ${g.n} <span class="sm">${g.c}/10명</span></div>${g.me?`<div class="row"><div><b>케이브손님</b><span class="sm">방문 ${C[0].v}회</span></div><button class="b" data-in="${g.id}" ${g.in?'disabled':''}>${g.in?'입장 완료':'방문 체크'}</button></div>`:''}<p class="sm" style="margin-bottom:18px">${g.me?'그 외 ':''}예시 손님 ${g.c-(g.me?1:0)}명</p>`).join('')||'<p class="sm">쉬는 날입니다.</p>'),
-()=>`<div class="t">손님 선택</div><div class="chips">${C.map((c,i)=>`<button data-c="${i}" class="${i==sel?'on':''}">${c.n}</button>`).join('')}</div><div class="card"><span class="sm">${C[sel].n}, 방문 ${C[sel].v}회</span><b class="n">${f(C[sel].p)}P</b></div><label class="t" for="amt">포인트</label><input class="amt" id="amt" inputmode="numeric" maxlength="7" placeholder="예: 500" value="${amt}"><div class="t">사유</div><div class="chips">${ALL.map(w=>`<button data-w="${w}" class="${w==why?'on':''}">${w}</button>`).join('')}</div><div class="pm"><button class="b" data-p="1">넣기</button><button class="b c" data-p="-1">빼기</button></div><div class="t">기록</div>${hist(sel,1)}`,
-()=>week()+`<div class="t">${dl(days[day])} 등록된 게임</div>`+(list.map(g=>`<div class="row"><div><b>${g.n}</b><span class="sm">${g.t}, 정원 10명</span></div><button class="b c" data-e="1">수정</button></div>`).join('')||'<p class="sm">쉬는 날입니다.</p>')+'<button class="b" data-e="1" style="width:100%;margin-top:12px;padding:13px">게임 추가</button>'][tab]()}
-function draw(top){$('#ttl').textContent=tabs[role][tab];const s=$('#scr'),y=s.scrollTop;s.innerHTML=view();s.scrollTop=top?0:y;$('#nav').innerHTML=tabs[role].map((t,i)=>`<button data-t="${i}" class="${i==tab?'on':''}">${t}</button>`).join('');document.querySelectorAll('.role button').forEach(b=>b.classList.toggle('on',b.dataset.r==role))}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;let top=false;
-if(d.r){role=d.r;tab=0;const m=games.find(g=>g.me);if(m)day=m.i;top=true}
-else if(d.t){tab=+d.t;top=true}else if(d.day)day=+d.day;
-else if(d.g){const g=games.find(g=>g.id==d.g);g.me=!g.me;g.c+=g.me?1:-1;say(g.me?'자리를 신청했습니다':'신청을 취소했습니다')}
-else if(d.in){const g=games.find(g=>g.id==d.in);g.in=true;C[0].v++;add(0,100,'방문');say('방문 체크 완료, 100P 적립')}
+function add(c,a,w,x){C[c].p+=a;L.unshift({c,a,w,t:'오늘 '+hm(),...x})}
+const on=d=>G.filter(g=>g.d==d).sort((a,b)=>a.t<b.t?-1:1);
+function cal(){const y=mo.getFullYear(),m=mo.getMonth(),n=new Date(y,m+1,0).getDate();let s=`<div class="sp"><button class="b c" data-mo="-1" aria-label="이전 달">이전</button><b>${y}년 ${m+1}월</b><button class="b c" data-mo="1" aria-label="다음 달">다음</button></div><div class="cal" style="margin-top:12px">`+[...D].map(x=>`<span class="sm">${x}</span>`).join('')+'<span></span>'.repeat(mo.getDay());for(let i=1;i<=n;i++){const k=y+'-'+P2(m+1)+'-'+P2(i);s+=`<button data-day="${k}" class="${k==day?'on ':''}${k<TD?'no ':''}${on(k).length?'g':''}">${i}</button>`}return s+'</div>'}
+const row=g=>{const full=g.c>=g.cap&&!g.me;return `<div class="row"><div><b>${esc(g.n)}</b><span class="tag ${full?'x':''}">${full?'마감':g.me?'신청됨':'접수 중'}</span><span class="sm">${dl(g.d)} ${g.t}, ${g.c}/${g.cap}명</span></div><button class="b ${g.me?'c':''}" data-g="${g.id}" ${full||g.in?'disabled':''}>${g.in?'입장 완료':g.me?'취소':'신청'}</button></div>`};
+const none=t=>`<p class="sm">${t}</p>`;
+function qr(){let s='';for(let i=0;i<121;i++){const x=i%11,y=i/11|0,c=(a,b)=>{const u=x-a,v=y-b;return u>=0&&u<3&&v>=0&&v<3&&!(u==1&&v==1)},z=x<4&&y<4||x>6&&y<4||x<4&&y>6;s+=`<i style="background:${c(0,0)||c(8,0)||c(0,8)||!z&&Math.abs(Math.sin(i*12.9898)*43758.5453)%1<.5?'#2a0b10':'transparent'}"></i>`}return `<div class="qr" aria-label="예시 QR">${s}</div><p class="sm" style="text-align:center">입장할 때 운영진에게 보여주세요</p>`}
+const live=()=>`<div class="card d"><div class="sp"><b>${V.n}</b><span class="tag ${V.reg?'':'x'}" style="margin:0">${V.reg?'등록 가능':'등록 마감'}</span></div><div class="sm" style="margin-top:8px">레벨 ${V.lv}${V.run?'':', 일시정지'}</div><div class="clk" id="clk">${ms()}</div><div class="st"><div><span class="sm">블라인드</span><b>${B[V.lv-1].map(f).join('/')}</b></div><div><span class="sm">다음</span><b>${B[V.lv]?B[V.lv].map(f).join('/'):'마지막'}</b></div><div><span class="sm">남은 인원</span><b>${V.left}/${V.all}</b></div></div></div>`;
+const hist=(c,u)=>L.map((e,i)=>e.c!=c||fl==1&&e.a<0||fl==2&&e.a>0?'':`<div class="row"><div><b>${e.w}</b><span class="sm">${e.t}${u?', 운영진 A':''}${e.un?', 되돌림':''}</span></div><span class="v">${sg(e.a)}</span>${u&&!e.un&&!e.rv?`<button class="un" data-u="${i}">되돌리기</button>`:''}</div>`).join('')||none('내역이 없습니다.');
+const fil=()=>`<div class="chips">${['전체','적립','사용'].map((x,i)=>`<button data-f="${i}" class="${i==fl?'on':''}">${x}</button>`).join('')}</div>`;
+const who=()=>`<div class="chips">${C.map((c,i)=>`<button data-c="${i}" class="${i==sel?'on':''}">${c.n}</button>`).join('')}</div>`;
+function rank(){const r=[...C].sort((a,b)=>b[per]-a[per]),p=(c,i)=>`<div class="${i==1?'f':''}"><i>${i}</i><b>${c.n}</b><div class="sm">${f(c[per])}점</div></div>`;return `<div class="chips">${[['m','이번 달'],['s','시즌']].map(x=>`<button data-per="${x[0]}" class="${x[0]==per?'on':''}">${x[1]}</button>`).join('')}</div><div class="pod">${p(r[1],2)}${p(r[0],1)}${p(r[2],3)}</div>${r.slice(3).map((c,i)=>`<div class="row"><span class="v" style="width:26px">${i+4}</span><div><b>${c.n}</b></div><span class="v">${f(c[per])}점</span></div>`).join('')}<p class="sm" style="margin-top:10px">순위는 기록용입니다. 포인트나 이용권으로 바뀌지 않습니다.</p>`}
+const V1={g:[
+()=>{const mine=G.filter(g=>g.me),my=calls.filter(c=>c.me);return `<div class="card"><div class="sp"><div><span class="sm">${C[0].n} 님</span><div class="n">${f(C[0].p)}P</div></div><button class="b y" data-q="1">${qrOn?'닫기':'내 QR'}</button></div>${qrOn?qr():''}</div><span class="t">진행 중인 게임</span>${live()}${(j=>j?`<div class="sp"><span><span class="tag ${j.s==2?'x':''}">${ST[j.s]}</span><span class="sm">${['운영진이 확인하면 착석으로 바뀝니다','자리가 확인됐습니다','수고하셨습니다'][j.s]}</span></span>${j.s?'':'<button class="b c" data-jx="1">요청 취소</button>'}</div>`:`<button class="b y" style="width:100%;padding:13px" data-j="1" ${V.reg?'':'disabled'}>${V.reg?'이 게임 참가 요청':'등록이 마감됐습니다'}</button>`)(J.find(j=>j.me))}<span class="t">직원 호출</span><div class="chips">${[1,2].map(i=>`<button data-tb="${i}" class="${i==tbl?'on':''}">테이블 ${i}</button>`).join('')}</div><div class="two" style="flex-wrap:wrap">${W.map(w=>`<button class="b" style="flex:1 1 45%" data-call="${w}">${w}</button>`).join('')}</div>${my.slice(0,3).map(c=>`<div class="row"><div><b>${c.w}</b><span class="sm">테이블 ${c.tb}, ${c.t}</span></div>${c.ok?'<span class="tag">직원 확인</span>':`<button class="b c" data-cx="${c.id}">호출 취소</button>`}</div>`).join('')}<span class="t">내 신청</span>${mine.map(row).join('')||none('일정에서 게임을 골라 자리를 신청하세요.')}`},
+()=>cal()+`<span class="t">${dl(day)} 게임</span>`+(day<TD?none('지난 날짜입니다.'):on(day).map(row).join('')||none('등록된 게임이 없습니다.')),
+rank,
+()=>`<div class="card"><span class="sm">보유 포인트</span><div class="n">${f(C[0].p)}P</div></div>`+menu.map(m=>`<div class="row"><div><b>${m[0]}</b><span class="sm">${f(m[1])}원</span></div><span class="tag ${C[0].p<m[1]?'x':''}">${C[0].p<m[1]?'포인트 부족':'교환 가능'}</span><span class="v">${f(m[1])}P</span></div>`).join('')+none('교환은 카운터에서 말씀해 주세요.'),
+()=>`<div class="card"><span class="sm">${C[0].n} 님, 방문 ${C[0].v}회</span><div class="n">${f(C[0].p)}P</div></div><span class="t">포인트 내역</span>${fil()}${hist(0)}<p class="sm" style="margin-top:12px">방문하거나 음식, 음료를 구매하면 쌓이고 CAVE 메뉴로만 바꿀 수 있습니다.</p>`],
+s:[
+()=>`<span class="t" style="margin-top:4px">직원 호출</span>${calls.filter(c=>!c.ok).map(c=>`<div class="row"><div><b>테이블 ${c.tb}, ${c.w}</b><span class="sm">${c.n}, ${c.t}</span></div><button class="b y" data-ok="${c.id}">확인</button></div>`).join('')||none('대기 중인 호출이 없습니다.')}<span class="t">참가 요청</span>${J.map((j,i)=>j.s?'':`<div class="row"><div><b>${j.n}</b><span class="sm">${V.n}, ${j.t}</span></div><button class="b c" data-no="${i}">거절</button><button class="b y" data-sit="${i}">착석 확인</button></div>`).join('')||none('대기 중인 요청이 없습니다.')}<span class="t">진행 중인 게임</span>${live()}<div class="two"><button class="b c" data-lv="-1" ${V.lv<2?'disabled':''}>이전 레벨</button><button class="b y" data-run="1">${V.run?'일시정지':'시작'}</button><button class="b c" data-lv="1" ${V.lv>=B.length?'disabled':''}>다음 레벨</button></div><div class="two" style="margin-top:8px"><button class="b c" data-left="-1" ${V.left<1?'disabled':''}>인원 -1</button><button class="b c" data-left="1" ${V.left>=V.all?'disabled':''}>인원 +1</button><button class="b" data-reg="1">${V.reg?'등록 마감':'등록 열기'}</button></div><span class="t">참가자</span>${[...J.keys()].filter(i=>J[i].s).sort((a,b)=>J[a].s-J[b].s).map(i=>`<div class="row"><div><b>${J[i].n}</b><span class="sm">${J[i].t} 착석</span></div>${J[i].s==1?`<button class="b c" data-out="${i}">탈락 처리</button>`:'<span class="tag x">탈락</span>'}</div>`).join('')}${none('나머지 '+Math.max(0,V.all-J.filter(j=>j.s).length)+'명은 예시라 이름을 생략했습니다.')}`,
+()=>cal()+`<span class="t">${dl(day)} 신청 명단</span>`+(on(day).map(g=>`<div class="sp" style="margin-top:12px"><b>${g.t} ${esc(g.n)}</b><span class="sm">${g.c}/${g.cap}명</span></div>${g.me?`<div class="row"><div><b>${C[0].n}</b><span class="sm">방문 ${C[0].v}회</span></div><button class="b" data-in="${g.id}" ${g.in?'disabled':''}>${g.in?'입장 완료':'방문 체크'}</button></div>`:''}${none((g.me?'그 외 ':'')+'예시 손님 '+(g.c-g.me)+'명')}`).join('')||none('등록된 게임이 없습니다.')),
+()=>`${who()}<div class="card"><span class="sm">${C[sel].n}, 방문 ${C[sel].v}회</span><div class="n">${f(C[sel].p)}P</div></div><label class="t" for="amt">포인트</label><input class="in" id="amt" data-i="amt" inputmode="numeric" maxlength="7" placeholder="예: 500" value="${amt}"><span class="t">사유</span><div class="chips">${ALL.map(w=>`<button data-w="${w}" class="${w==why?'on':''}">${w}</button>`).join('')}</div><div class="two"><button class="b y" data-p="1">넣기</button><button class="b c" data-p="-1">빼기</button></div><span class="t">기록</span>${fil()}${hist(sel,1)}`,
+()=>cal()+`<span class="t">${dl(day)} 게임</span>`+(on(day).map(g=>`<div class="row"><div><b>${esc(g.n)}</b><span class="sm">${g.t}, 신청 ${g.c}/${g.cap}명</span></div><button class="b c" data-ed="${g.id}">수정</button><button class="b" data-del="${g.id}">${del==g.id?'정말 삭제':'삭제'}</button></div>`).join('')||none('등록된 게임이 없습니다.'))+(day<TD?none('지난 날짜에는 추가할 수 없습니다.'):`<label class="t" for="fn">${F.id?'게임 수정':'게임 추가'}</label><input class="in" id="fn" data-i="n" maxlength="20" placeholder="게임 이름" value="${esc(F.n)}"><div class="two"><input class="in" type="time" data-i="t" aria-label="시작 시간" value="${F.t}"><input class="in" data-i="cap" inputmode="numeric" maxlength="3" aria-label="정원" placeholder="정원" value="${F.cap}"></div><div class="two"><button class="b y" data-save="1">${F.id?'수정 저장':'추가'}</button>${F.id?'<button class="b c" data-can="1">취소</button>':''}</div>`),
+()=>rank()+`<span class="t">점수 기록</span>${who()}<div class="two">${[-10,10,30,50].map(x=>`<button class="b ${x<0?'c':''}" data-sc="${x}">${x>0?'+':''}${x}점</button>`).join('')}</div>`]};
+function draw(top){$('#ttl').textContent=tabs[role][tab];const s=$('#scr'),y=s.scrollTop;s.innerHTML=V1[role][tab]();s.scrollTop=top?0:y;const w=calls.filter(c=>!c.ok).length+J.filter(j=>!j.s).length;$('#nav').innerHTML=tabs[role].map((t,i)=>`<button data-t="${i}" class="${i==tab?'on':''}">${t}${role=='s'&&!i&&w?`<span class="bd">${w}</span>`:''}</button>`).join('');document.querySelectorAll('.role button').forEach(b=>b.classList.toggle('on',b.dataset.r==role))}
+const setLv=n=>{V.lv=Math.max(1,Math.min(B.length,n));V.sec=LV};
+function save(){const n=F.n.trim(),cap=+F.cap,g=G.find(g=>g.id==F.id);if(!n)return say('게임 이름을 입력해 주세요');if(!F.t)return say('시작 시간을 골라주세요');if(!cap)return say('정원을 입력해 주세요');if(g&&cap<g.c)return say(`이미 ${g.c}명이 신청해 정원을 줄일 수 없습니다`);if(g)Object.assign(g,{n,t:F.t,cap});else G.push(mk(day,n,F.t,cap,0));F={id:0,n:'',t:'19:30',cap:'10'};say(g?'수정했습니다':'게임을 추가했습니다')}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,g=G.find(x=>x.id==(d.g||d.in||d.ed||d.del));let top=false;if(!d.del)del=0;
+if(d.r){role=d.r;tab=0;top=true}else if(d.t){tab=+d.t;fl=0;top=true}
+else if(d.day){day=d.day;F.id&&(F={id:0,n:'',t:'19:30',cap:'10'})}else if(d.mo)mo=new Date(mo.getFullYear(),mo.getMonth()+ +d.mo,1);
+else if(d.q)qrOn=!qrOn;else if(d.f)fl=+d.f;else if(d.per)per=d.per;else if(d.tb)tbl=+d.tb;
+else if(d.call){if(calls.some(c=>c.me&&!c.ok&&c.w==d.call))say('이미 호출했습니다');else{calls.unshift({id:++id,me:1,n:C[0].n,w:d.call,tb:tbl,t:hm()});say('직원을 호출했습니다')}}
+else if(d.j){J.unshift({n:C[0].n,me:1,s:0,t:hm()});say('참가를 요청했습니다')}else if(d.jx){J=J.filter(j=>!j.me);say('요청을 취소했습니다')}
+else if(d.no){J.splice(+d.no,1);say('요청을 거절했습니다')}else if(d.sit){const j=J[d.sit];j.s=1;j.t=hm();V.left++;V.all++;say(j.n+' 착석 확인')}
+else if(d.out){J[d.out].s=2;V.left=Math.max(0,V.left-1);say(J[d.out].n+' 탈락 처리')}
+else if(d.cx){calls=calls.filter(c=>c.id!=d.cx);say('호출을 취소했습니다')}else if(d.ok){calls.find(c=>c.id==d.ok).ok=1;say('확인했습니다. 손님 화면에도 표시됩니다')}
+else if(d.g){g.me=!g.me;g.c+=g.me?1:-1;say(g.me?'자리를 신청했습니다':'신청을 취소했습니다')}
+else if(d.in){g.in=true;C[0].v++;add(0,100,'방문');say('방문 체크 완료, 100P 적립')}
+else if(d.lv)setLv(V.lv+ +d.lv);else if(d.run)V.run=!V.run;else if(d.left)V.left+=+d.left;else if(d.reg)V.reg=!V.reg;
 else if(d.c)sel=+d.c;else if(d.w)why=d.w;
 else if(d.p){const n=+amt,k=+d.p;if(!n)say('포인트를 입력해 주세요');else if(!why)say('사유를 골라주세요');else if(!(k>0?IN:OUT).includes(why))say(`'${why}' 사유로는 ${k>0?'넣을':'뺄'} 수 없습니다`);else if(k<0&&C[sel].p<n)say('잔액이 부족합니다');else{add(sel,k*n,why);say(sg(k*n)+' 처리했습니다');amt='';why=''}}
-else if(d.u){const e=L[d.u];if(C[e.c].p-e.a<0)say('잔액이 부족해 되돌릴 수 없습니다');else{e.un=1;add(e.c,-e.a,'되돌리기',{rv:1});say('되돌렸습니다')}}
-else if(d.e)say('시안에서는 동작하지 않습니다');
-draw(top)});document.addEventListener('input',e=>{if(e.target.id=='amt')amt=e.target.value=e.target.value.replace(/\D/g,'')});draw(true);
+else if(d.u){const x=L[d.u];if(C[x.c].p-x.a<0)say('잔액이 부족해 되돌릴 수 없습니다');else{x.un=1;add(x.c,-x.a,'되돌리기',{rv:1});say('되돌렸습니다')}}
+else if(d.ed)F={id:g.id,n:g.n,t:g.t,cap:String(g.cap)};else if(d.can)F={id:0,n:'',t:'19:30',cap:'10'};else if(d.save)save();
+else if(d.del){if(del==g.id){G=G.filter(x=>x!=g);if(F.id==g.id)F={id:0,n:'',t:'19:30',cap:'10'};del=0;say('삭제했습니다')}else del=g.id}
+else if(d.sc){const c=C[sel],x=+d.sc;if(c.m+x<0)say('0점 아래로 내릴 수 없습니다');else{c.m+=x;c.s+=x;say(c.n+' '+(x>0?'+':'')+x+'점')}}
+draw(top)});
+document.addEventListener('input',e=>{const k=e.target.dataset.i;if(!k)return;let v=e.target.value;if(k=='amt'||k=='cap')v=e.target.value=v.replace(/\D/g,'');k=='amt'?amt=v:F[k]=v});
+setInterval(()=>{if(!V.run)return;if(V.sec>0)V.sec--;else if(V.lv<B.length){setLv(V.lv+1);if(!tab)draw()}else V.run=false;const c=$('#clk');if(c)c.textContent=ms()},1000);
+draw(true);
 </script></body></html>
