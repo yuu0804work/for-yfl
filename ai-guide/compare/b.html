@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YFL 신입 모집 | 연세대학교 금융 학회</title>
+<meta name="description" content="YFL은 시사를 토론하고, 기업을 분석하고, 팀으로 IPO 제안서를 쓰는 연세대학교 금융 학회입니다.">
+<style>
+:root{
+  --navy:#0D3A60;
+  --teal:#398A9B;
+  --indigo:#333361;
+  --paper:#fff;
+  --pad:clamp(20px,5.5vw,88px);
+  --space:clamp(88px,12vw,184px);
+  --bar:72px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar);-webkit-text-size-adjust:100%}
+body{
+  font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  color:var(--navy);background:var(--paper);
+  font-size:18px;line-height:1.75;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:inherit}
+ol{list-style:none}
+::selection{background:var(--teal);color:var(--paper)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+.dark :focus-visible{outline-color:var(--paper)}
+h1,h2,h3{font-weight:700;letter-spacing:-.04em;line-height:1.16}
+h2{font-size:clamp(36px,5.2vw,80px)}
+
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:12px;z-index:20;background:var(--navy);color:var(--paper);padding:8px 16px}
+
+/* 상단 */
+.bar{
+  position:sticky;top:0;z-index:10;height:var(--bar);
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding-left:var(--pad);background:var(--paper);
+  border-bottom:1px solid var(--navy);
+}
+.mark{font-size:26px;font-weight:800;letter-spacing:-.03em;text-decoration:none}
+.bar nav{display:flex;align-items:center;gap:36px;height:100%}
+.bar nav a{font-size:16px;text-decoration:none;white-space:nowrap}
+.bar nav a:not(.go):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.bar .go{
+  height:100%;display:flex;align-items:center;padding:0 32px;
+  background:var(--navy);color:var(--paper);font-weight:700;
+}
+.bar .go:hover{background:var(--indigo)}
+.bar .go:focus-visible{outline-color:var(--paper);outline-offset:-7px}
+
+/* 첫 화면 */
+.hero{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  gap:clamp(24px,4vw,64px);
+  min-height:min(calc(100svh - var(--bar)),920px);
+  padding-left:var(--pad);
+}
+.hero-text{align-self:center;padding:56px 0}
+h1{font-size:clamp(44px,6.5vw,108px);line-height:1.1}
+h1 span{display:block}
+.lead{margin-top:36px;max-width:31em;font-size:clamp(18px,1.45vw,22px);line-height:1.7}
+.cta{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.btn{
+  display:inline-block;padding:18px 44px;
+  background:var(--navy);color:var(--paper);
+  border:2px solid var(--navy);
+  font-size:20px;font-weight:700;line-height:1.4;text-decoration:none;
+  transition:background-color .15s,color .15s;
+}
+.btn:hover{background:var(--paper);color:var(--navy)}
+.note{font-size:16px}
+
+.rise{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
+.rise a{
+  display:block;padding:24px 20px;color:var(--paper);text-decoration:none;
+  font-size:clamp(24px,2.3vw,36px);font-weight:700;line-height:1.25;letter-spacing:-.03em;
+  animation:up .8s cubic-bezier(.2,.7,.2,1) backwards;
+}
+.rise a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+.rise a:focus-visible{outline-color:var(--paper);outline-offset:-8px}
+.rise a:nth-child(1){height:34%;background:var(--teal)}
+.rise a:nth-child(2){height:62%;background:var(--indigo);animation-delay:.12s}
+.rise a:nth-child(3){height:100%;background:var(--navy);animation-delay:.24s}
+@keyframes up{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+
+section{padding:var(--space) var(--pad)}
+
+/* 한 학기 */
+.term-head{max-width:15em}
+.steps{
+  margin-top:clamp(56px,7vw,112px);
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  column-gap:24px;row-gap:clamp(48px,5vw,80px);
+}
+.steps li{scroll-margin-top:calc(var(--bar) + 32px);border-top:14px solid;padding-top:28px}
+.steps li:nth-child(1){grid-column:1/7;border-color:var(--teal)}
+.steps li:nth-child(2){grid-column:4/10;border-color:var(--indigo)}
+.steps li:nth-child(3){grid-column:7/13;border-color:var(--navy)}
+.when{font-weight:700}
+.steps h3{margin:4px 0 20px;font-size:clamp(30px,3.4vw,52px)}
+.steps p + p{margin-top:14px}
+.date{font-size:16px}
+
+/* 조 소개 */
+.dark{color:var(--paper)}
+.teams{background:var(--indigo)}
+.teams-intro{margin-top:28px;max-width:34em}
+.teams dl{margin-top:clamp(48px,6vw,96px);border-bottom:1px solid var(--paper)}
+.teams dl div{
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+  gap:12px 24px;align-items:center;
+  border-top:1px solid var(--paper);padding:clamp(24px,2.6vw,40px) 0;
+}
+.teams dt{font-size:clamp(40px,5.6vw,88px);font-weight:700;line-height:1.1;letter-spacing:-.04em}
+.teams dd{font-size:clamp(18px,1.6vw,24px);line-height:1.65}
+
+/* 걱정 */
+.worry{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px 24px}
+.worry h2{position:sticky;top:calc(var(--bar) + 48px);align-self:start;font-size:clamp(36px,4.3vw,66px)}
+.qa + .qa{margin-top:clamp(56px,6vw,96px)}
+.qa h3{font-size:clamp(25px,2.4vw,36px);line-height:1.35}
+.qa .short{margin-top:20px;font-size:20px;font-weight:700}
+.qa p:last-child{margin-top:8px;max-width:36em}
+
+/* 지원 */
+.apply{background:var(--navy)}
+.path{
+  margin-top:clamp(56px,7vw,112px);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+}
+.path li{position:relative;border-top:2px solid var(--paper);padding:36px 32px 0 0}
+.path li::before{
+  content:"";position:absolute;left:0;top:-10px;width:18px;height:18px;
+  background:var(--paper);
+}
+.path h3{font-size:clamp(34px,4vw,60px)}
+.path p{margin-top:16px;max-width:19em}
+.end{margin-top:clamp(64px,7vw,112px);display:flex;flex-wrap:wrap;align-items:center;gap:20px 36px}
+.end .btn{
+  background:var(--paper);color:var(--navy);border-color:var(--paper);
+  font-size:clamp(20px,2vw,28px);padding:24px 56px;
+}
+.end a.btn:hover{background:var(--navy);color:var(--paper)}
+.end .btn.wait{background:var(--navy);color:var(--paper)}
+.end p{max-width:26em}
+
+footer{
+  padding:40px var(--pad);display:flex;flex-wrap:wrap;
+  justify-content:space-between;gap:8px 32px;font-size:16px;
+}
+
+@media (max-width:860px){
+  :root{--bar:60px}
+  body{font-size:17px}
+  .bar nav a:not(.go){display:none}
+  .bar .go{padding:0 24px}
+  .hero{grid-template-columns:minmax(0,1fr);padding-left:0;gap:0;min-height:0}
+  .hero-text{padding:52px var(--pad) 48px}
+  h1{font-size:clamp(42px,12.6vw,84px)}
+  .lead{margin-top:26px}
+  .cta{margin-top:32px}
+  .rise{height:260px}
+  .rise a{padding:14px 12px;font-size:24px}
+  .rise a:nth-child(1){height:40%}
+  .rise a:nth-child(2){height:68%}
+  .steps li:nth-child(n){grid-column:1/-1}
+  .teams dl div,.worry{grid-template-columns:minmax(0,1fr)}
+  .worry h2{position:static}
+  .path{grid-template-columns:minmax(0,1fr)}
+  .path li{border-top:0;border-left:2px solid var(--paper);padding:0 0 48px 30px}
+  .path li:last-child{padding-bottom:0}
+  .path li::before{left:-10px;top:12px}
+  .end .btn{padding:20px 36px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rise a{animation:none}
+  .btn{transition:none}
+}
+</style>
+<meta name="robots" content="noindex"></head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<header class="bar">
+  <a class="mark" href="#main" aria-label="YFL 첫 화면으로">YFL</a>
+  <nav aria-label="주요 메뉴">
+    <a href="#term">한 학기</a>
+    <a href="#teams">조 소개</a>
+    <a href="#worry">자주 하는 걱정</a>
+    <a class="go" href="#apply" data-apply>지원하기</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <div class="hero">
+    <div class="hero-text">
+      <h1><span>기사 한 편에서</span> <span>IPO 제안서</span> <span>한 권까지</span></h1>
+      <p class="lead">YFL(Yonsei Financial Leaders)은 시사를 토론하고, 기업을 분석하고, 팀으로 IPO 제안서를 쓰는 연세대학교 금융 학회입니다.</p>
+      <div class="cta">
+        <a class="btn" href="#apply" data-apply>지원하기</a>
+        <span class="note">모집 일정: 추후 공지</span>
+      </div>
+    </div>
+    <nav class="rise" aria-label="한 학기 활동 바로가기">
+      <a href="#step-news">시사 세션</a>
+      <a href="#step-company">기업 분석 발표</a>
+      <a href="#step-ipo">IPO 제안서</a>
+    </nav>
+  </div>
+
+  <section id="term" aria-labelledby="term-title">
+    <h2 class="term-head" id="term-title">읽고, 분석하고, 제안서를 쓰는 한 학기</h2>
+    <ol class="steps">
+      <li id="step-news">
+        <p class="when">먼저</p>
+        <h3>시사 세션</h3>
+        <p>경제 뉴스를 골라 무슨 일이 왜 일어났는지 이야기합니다. 금리나 환율 같은 말이 실제 사건과 어떻게 이어지는지 여기서 익힙니다.</p>
+        <p class="date">세부 일정: 추후 공지</p>
+      </li>
+      <li id="step-company">
+        <p class="when">이어서</p>
+        <h3>기업 분석 발표</h3>
+        <p>기업 하나를 정해 무엇으로 돈을 버는지, 어떤 위험이 있는지 살펴봅니다. 찾은 근거를 정리해 사람들 앞에서 발표하고 질문을 받습니다.</p>
+        <p class="date">세부 일정: 추후 공지</p>
+      </li>
+      <li id="step-ipo">
+        <p class="when">마지막으로</p>
+        <h3>IPO 제안서 팀 프로젝트</h3>
+        <p>IPO는 기업이 주식시장에 처음 상장하는 일입니다. 팀을 이뤄 한 기업의 가치를 따져 보고, 왜 어떻게 상장해야 하는지를 제안서로 완성합니다.</p>
+        <p class="date">세부 일정: 추후 공지</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="teams dark" id="teams" aria-labelledby="teams-title">
+    <h2 id="teams-title">네 개의 조</h2>
+    <p class="teams-intro">금융권의 일은 생각보다 서로 다릅니다. 이름이 낯설다면 한 줄 설명부터 읽어 보세요.</p>
+    <dl>
+      <div>
+        <dt>IB</dt>
+        <dd>기업이 큰돈을 마련하거나 다른 회사를 사고팔 때, 그 거래를 설계하고 돕는 일입니다.</dd>
+      </div>
+      <div>
+        <dt>리서치</dt>
+        <dd>기업과 산업을 조사해, 투자할 만한지 근거를 갖춘 의견으로 쓰는 일입니다.</dd>
+      </div>
+      <div>
+        <dt>S&amp;T</dt>
+        <dd>세일즈와 트레이딩. 주식, 채권 같은 금융상품을 고객에게 제안하고 시장에서 사고파는 일입니다.</dd>
+      </div>
+      <div>
+        <dt>대체투자</dt>
+        <dd>상장 주식과 채권 대신 부동산, 인프라, 비상장 기업 등에 투자하는 일입니다.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="worry" id="worry" aria-labelledby="worry-title">
+    <h2 id="worry-title">지원하기 전에<br>자주 하는 걱정</h2>
+    <div>
+      <article class="qa">
+        <h3>금융을 잘 모르는데 지원해도 되나요?</h3>
+        <p class="short">네, 몰라도 지원할 수 있습니다.</p>
+        <p>한 학기가 뉴스를 읽고 이야기하는 시사 세션에서 시작합니다. 지금 아는 용어의 수보다, 모르는 것을 찾아보고 물어볼 마음이 있는지를 먼저 생각해 보세요.</p>
+      </article>
+      <article class="qa">
+        <h3>시간이 얼마나 드나요?</h3>
+        <p class="short">정기 모임 요일과 시간은 추후 공지합니다.</p>
+        <p>모임 외에도 발표 자료를 만들고 팀과 제안서를 쓰는 시간이 필요합니다. 일정이 공지되면 수업 시간표와 나란히 놓고 결정하세요.</p>
+      </article>
+      <article class="qa">
+        <h3>상경 계열이 아니어도 되나요?</h3>
+        <p class="short">네, 다른 전공도 지원할 수 있습니다.</p>
+        <p>분석할 기업은 금융회사만이 아닙니다. 반도체, 콘텐츠, 바이오처럼 산업을 이해해야 풀리는 질문이 많아, 전공에서 배운 내용이 분석의 출발점이 되기도 합니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="apply dark" id="apply" aria-labelledby="apply-title">
+    <h2 id="apply-title">지원은 세 단계입니다</h2>
+    <ol class="path">
+      <li>
+        <h3>서류</h3>
+        <p>지원서를 작성해 제출합니다.</p>
+        <p class="date">접수 기간: 추후 공지</p>
+      </li>
+      <li>
+        <h3>면접</h3>
+        <p>지원서를 바탕으로 직접 만나 이야기합니다.</p>
+        <p class="date">날짜와 장소: 추후 공지</p>
+      </li>
+      <li>
+        <h3>발표</h3>
+        <p>최종 결과를 지원자에게 알립니다.</p>
+        <p class="date">발표일: 추후 공지</p>
+      </li>
+    </ol>
+    <div class="end">
+      <span class="btn wait" id="apply-final">지원서 링크: 추후 공지</span>
+      <p id="apply-help">접수가 시작되면 이 자리에서 바로 지원할 수 있습니다.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>YFL, Yonsei Financial Leaders</span>
+  <span>문의처: 추후 공지</span>
+</footer>
+
+<script>
+  // 지원서 주소가 정해지면 따옴표 안에 넣으세요. 모든 지원 버튼이 한 번에 연결됩니다.
+  const APPLY_URL = "";
+
+  if (APPLY_URL) {
+    document.querySelectorAll("[data-apply]").forEach(function (a) { a.href = APPLY_URL; });
+    const link = document.createElement("a");
+    link.className = "btn";
+    link.href = APPLY_URL;
+    link.textContent = "지원서 작성하기";
+    document.getElementById("apply-final").replaceWith(link);
+    document.getElementById("apply-help").textContent = "제출하기 전에 위의 일정을 한 번 더 확인하세요.";
+  }
+</script>
+<div style="position:fixed;left:0;bottom:0;z-index:9999;background:#111;color:#fff;font:700 14px/1.4 sans-serif;padding:8px 14px">AI 지시문 비교용 예시입니다. 실제 모집 페이지가 아닙니다.</div></body>
+</html>

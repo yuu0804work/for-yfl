@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스물네 절기 | 해의 길이로 보는 한 해</title>
+<meta name="description" content="오늘의 절기와 해 뜨는 시각, 해 지는 시각, 낮의 길이를 한눈에 보는 절기 달력">
+<style>
+:root{
+  --ink:#14212b; --mark:#c3240f;
+  --spring:#cbe09c; --summer:#83c59d; --autumn:#ecb955; --winter:#bcd1e5;
+  --pad:clamp(20px,4.5vw,72px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  color:var(--ink);background:var(--winter);
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  font-size:17px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;
+}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+
+#top{
+  min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+  transition:background-color .6s ease;
+}
+header{
+  display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;
+  padding:18px var(--pad);
+}
+.brand{font-weight:800;font-size:19px;text-decoration:none;margin-right:auto}
+header nav{display:flex;gap:22px}
+header nav a{text-decoration:none;padding:8px 0;white-space:nowrap}
+header nav a:hover{text-decoration:underline;text-underline-offset:5px}
+
+.now{
+  display:grid;grid-template-columns:auto minmax(0,1fr);
+  gap:clamp(24px,5vw,88px);align-items:end;
+  padding:clamp(12px,3vh,40px) var(--pad) 24px;
+}
+.now h1{
+  font-size:clamp(88px,17vw,248px);line-height:.95;font-weight:800;
+  letter-spacing:-.06em;margin-left:-.04em;white-space:nowrap;
+}
+.about{max-width:34em;padding-bottom:10px}
+.about .date{font-weight:700;font-size:clamp(18px,1.6vw,23px);font-variant-numeric:tabular-nums}
+.about .gloss{font-size:clamp(20px,2vw,29px);line-height:1.4;font-weight:700;margin:6px 0 8px}
+
+.chart{
+  position:relative;flex:1 1 280px;min-height:280px;
+  cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+}
+.chart canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.chart:focus-visible{outline-offset:-4px}
+
+.read{
+  display:flex;flex-wrap:wrap;gap:14px clamp(24px,4vw,60px);align-items:end;
+  padding:18px var(--pad) 28px;
+}
+.read dl{display:flex;flex-wrap:wrap;gap:14px clamp(24px,4vw,60px);margin-right:auto}
+.read dt{font-size:15px}
+.read dd{margin:0;font-size:clamp(21px,2vw,30px);line-height:1.25;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools button,.tools select{
+  min-height:44px;padding:0 15px;background:transparent;
+  border:1.5px solid var(--ink);border-radius:4px;font-weight:600;
+}
+.tools button:hover{background:var(--ink);color:#fff}
+.tools option{color:#14212b;background:#fff}
+.year{display:flex;align-items:center}
+.year span{padding:0 12px;font-weight:700;font-variant-numeric:tabular-nums}
+
+.season{
+  display:grid;grid-template-columns:minmax(120px,1fr) 5fr;gap:24px;
+  padding:clamp(44px,6vw,92px) var(--pad);
+}
+.season h2{font-size:clamp(44px,5.6vw,84px);line-height:1;letter-spacing:-.04em;font-weight:800}
+.terms{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 20px}
+.terms button{
+  width:100%;height:100%;text-align:left;background:transparent;border:0;border-radius:6px;
+  padding:14px 16px 18px;display:block;transition:background-color .15s;
+}
+.terms button:hover{background:rgba(255,255,255,.42)}
+.terms button[aria-current=true]{background:var(--ink);color:#fff}
+.terms b{font-size:27px;line-height:1.3;letter-spacing:-.02em}
+.terms i{font-style:normal;margin-left:8px}
+.terms time{display:block;font-weight:700;font-variant-numeric:tabular-nums}
+.terms span{display:block}
+
+.why{background:var(--ink);color:#f3f6f8;padding:clamp(56px,8vw,120px) var(--pad)}
+.why h2{font-size:clamp(30px,4.2vw,60px);line-height:1.22;letter-spacing:-.03em;max-width:17em;text-wrap:balance}
+.why div{display:grid;grid-template-columns:repeat(2,minmax(0,34em));gap:24px clamp(28px,5vw,80px);margin-top:36px}
+footer{background:var(--ink);color:#c6d0d8;padding:0 var(--pad) 40px;font-size:15px}
+
+@media(max-width:800px){
+  .now{grid-template-columns:1fr;gap:14px}
+  .now h1{font-size:clamp(88px,30vw,170px)}
+  .season{grid-template-columns:1fr}
+  .terms{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 -12px}
+  .terms button{padding:12px}
+  .why div{grid-template-columns:1fr}
+}
+@media(max-width:430px){
+  .terms{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+<meta name="robots" content="noindex"></head>
+<body>
+
+<main>
+<section id="top">
+  <header>
+    <a class="brand" href="#top">스물네 절기</a>
+    <nav aria-label="주요 메뉴">
+      <a href="#terms">절기 모두 보기</a>
+      <a href="#why">절기의 원리</a>
+    </nav>
+  </header>
+
+  <div class="now">
+    <h1 id="name">절기</h1>
+    <div class="about">
+      <p class="date" id="date"></p>
+      <p class="gloss" id="gloss"></p>
+      <p id="custom"></p>
+    </div>
+  </div>
+
+  <div class="chart" id="chart" role="slider" tabindex="0" aria-label="날짜 선택. 막대 하나가 하루의 낮 길이입니다" aria-valuemin="1" aria-valuemax="365" aria-valuenow="1">
+    <canvas id="cv" aria-hidden="true"></canvas>
+  </div>
+
+  <div class="read">
+    <dl>
+      <div><dt>낮의 길이</dt><dd id="len"></dd></div>
+      <div><dt>해 뜸</dt><dd id="rise"></dd></div>
+      <div><dt>해 짐</dt><dd id="set"></dd></div>
+      <div><dt>전날보다</dt><dd id="diff"></dd></div>
+    </dl>
+    <div class="tools">
+      <select id="city" aria-label="지역"></select>
+      <div class="year">
+        <button type="button" id="prev" aria-label="이전 해">←</button>
+        <span id="year"></span>
+        <button type="button" id="next" aria-label="다음 해">→</button>
+      </div>
+      <button type="button" id="today">오늘로</button>
+    </div>
+  </div>
+</section>
+
+<div id="terms"></div>
+
+<section class="why" id="why">
+  <h2>절기는 음력이 아니라 태양의 자리로 정합니다</h2>
+  <div>
+    <p>지구에서 보면 태양은 한 해 동안 하늘을 한 바퀴, 360도 돕니다. 이 길을 15도씩 나누면 스물네 자리가 생기고, 태양이 각 자리에 닿는 날이 절기입니다. 춘분이 0도, 하지가 90도, 추분이 180도, 동지가 270도입니다.</p>
+    <p>그래서 절기의 양력 날짜는 해마다 거의 같고, 하루 이틀만 움직입니다. 달의 모양을 따르는 음력만으로는 계절을 맞추기 어려워, 농사짓던 사람들은 절기를 함께 보며 씨 뿌리고 거둘 때를 가늠했습니다.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>날짜와 시각은 한국 표준시 기준으로 이 페이지에서 직접 계산한 근삿값입니다. 해 뜨고 지는 시각은 몇 분, 자정 무렵에 드는 절기는 하루 다를 수 있습니다.</p>
+</footer>
+
+<script>
+(function(){
+const T=[
+["입춘","立春","봄의 문턱에 서는 날","대문에 ‘입춘대길’을 써 붙이고 한 해의 복을 빌었습니다. 추위는 아직 남아 있습니다."],
+["우수","雨水","눈이 녹아 비가 되는 때","얼었던 강이 풀리기 시작합니다. ‘우수 경칩에 대동강 물이 풀린다’는 말이 있습니다."],
+["경칩","驚蟄","겨울잠 자던 것들이 깨어나는 때","개구리가 나오고, 고로쇠나무의 수액을 받아 마십니다."],
+["춘분","春分","낮과 밤의 길이가 비슷해지는 날","이날부터 낮이 밤보다 길어집니다. 들에서는 밭갈이를 시작합니다."],
+["청명","淸明","하늘이 맑고 밝아지는 때","한식과 하루 차이거나 같은 날입니다. 산소를 돌보고 나무를 심습니다."],
+["곡우","穀雨","곡식을 기르는 봄비가 내리는 때","못자리를 준비합니다. 곡우 전에 딴 어린 찻잎으로 만든 차를 우전이라 부릅니다."],
+["입하","立夏","여름이 들어서는 날","신록이 짙어지고 이팝나무 꽃이 핍니다. 농가의 일손이 바빠집니다."],
+["소만","小滿","햇볕이 넉넉해 만물이 차오르는 때","보리가 익어 가고 모내기 준비가 한창입니다. 씀바귀와 냉이를 먹었습니다."],
+["망종","芒種","수염 있는 곡식의 씨를 뿌리는 때","보리를 베고 모를 심느라 한 해 중 가장 바쁜 시기로 꼽혔습니다."],
+["하지","夏至","한 해에서 낮이 가장 긴 날","햇감자를 캐 먹는 때라 ‘하지감자’라는 말이 생겼습니다."],
+["소서","小暑","더위가 시작되는 때","장마가 머무는 시기입니다. 밀가루 음식이 맛있을 때라 국수를 즐겼습니다."],
+["대서","大暑","더위가 가장 심한 때","대개 중복 무렵입니다. 수박과 참외를 먹으며 계곡에서 더위를 식힙니다."],
+["입추","立秋","가을이 들어서는 날","한낮은 여전히 덥습니다. 김장에 쓸 무와 배추를 심기 시작합니다."],
+["처서","處暑","더위가 한풀 꺾이는 때","‘처서가 지나면 모기도 입이 비뚤어진다’고 합니다. 산소의 풀을 벱니다."],
+["백로","白露","풀잎에 흰 이슬이 맺히는 때","밤 기온이 내려가 아침마다 이슬이 보입니다. 포도가 제철입니다."],
+["추분","秋分","낮과 밤의 길이가 다시 비슷해지는 날","이날부터 밤이 길어집니다. 고추를 말리고 햇곡식을 거둡니다."],
+["한로","寒露","찬 이슬이 내리는 때","추수를 서두릅니다. 국화로 전을 부치고 술을 담갔습니다."],
+["상강","霜降","서리가 내리는 때","단풍이 짙어지고 가을걷이가 마무리됩니다."],
+["입동","立冬","겨울이 들어서는 날","이 무렵 김장을 합니다. 마을 어른들에게 음식을 대접하는 풍습도 있었습니다."],
+["소설","小雪","첫눈이 내릴 무렵","살얼음이 얼기 시작합니다. 시래기를 엮고 무말랭이를 말립니다."],
+["대설","大雪","큰 눈이 내리는 때","눈이 많이 오면 보리가 얼지 않아 이듬해 풍년이 든다고 여겼습니다."],
+["동지","冬至","한 해에서 밤이 가장 긴 날","새알심을 넣은 팥죽을 먹습니다. 이날을 지나면 낮이 다시 길어집니다."],
+["소한","小寒","작은 추위라는 이름의 매서운 때","‘대한이 소한 집에 가서 얼어 죽었다’고 할 만큼 추위가 맵습니다."],
+["대한","大寒","한 해의 마지막 절기","큰 추위라는 뜻입니다. 이 절기를 보내면 다시 입춘이 옵니다."]
+];
+const SEASONS=[["봄","spring"],["여름","summer"],["가을","autumn"],["겨울","winter"]];
+const CITIES=[["서울",37.57,126.98],["강릉",37.75,128.88],["대전",36.35,127.38],["대구",35.87,128.60],["광주",35.16,126.85],["부산",35.18,129.08],["제주",33.50,126.53]];
+const DAY=864e5, KST=9*36e5, R=Math.PI/180;
+const $=id=>document.getElementById(id);
+const mod=(a,b)=>((a%b)+b)%b;
+
+// 태양의 위치 (저정밀 천문 공식)
+function sun(ms){
+  const n=ms/DAY+2440587.5-2451545;
+  const L=mod(280.460+0.9856474*n,360), g=(357.528+0.9856003*n)*R;
+  const lam=mod(L+1.915*Math.sin(g)+0.020*Math.sin(2*g),360), e=23.439*R;
+  const ra=Math.atan2(Math.cos(e)*Math.sin(lam*R),Math.cos(lam*R))/R;
+  return {lam,dec:Math.asin(Math.sin(e)*Math.sin(lam*R)),eot:4*(mod(L-ra+180,360)-180)};
+}
+// day: 한국 날짜를 UTC 자정으로 나타낸 값
+const termOf=day=>mod(Math.floor(sun(day+DAY-KST).lam/15)-21,24);
+function light(day,c){
+  const s=sun(day+DAY/2-KST), p=c[1]*R;
+  const h=Math.acos((Math.sin(-0.833*R)-Math.sin(p)*Math.sin(s.dec))/(Math.cos(p)*Math.cos(s.dec)))/R*4;
+  const noon=720-4*(c[2]-135)-s.eot;
+  return {rise:noon-h,set:noon+h,len:2*h};
+}
+const todayKST=()=>Math.floor((Date.now()+KST)/DAY)*DAY;
+
+let city=CITIES[0], today=todayKST(), sel=today, year, days=[], grow=1;
+
+function build(y){
+  year=y; days=[];
+  for(let d=Date.UTC(y,0,1);d<Date.UTC(y+1,0,1);d+=DAY)
+    days.push(Object.assign({d,t:termOf(d)},light(d,city)));
+  $("year").textContent=y+"년";
+  $("chart").setAttribute("aria-valuemax",days.length);
+  // 목록 날짜
+  let before=termOf(Date.UTC(y,0,1)-DAY);
+  days.forEach(o=>{
+    if(o.t!==before){
+      const b=$("t"+o.t), D=new Date(o.d);
+      b.dataset.day=o.d;
+      b.querySelector("time").textContent=(D.getUTCMonth()+1)+"월 "+D.getUTCDate()+"일";
+    }
+    before=o.t;
+  });
+}
+
+const clock=m=>{m=Math.round(m);return Math.floor(m/60)+":"+String(m%60).padStart(2,"0")};
+
+function render(){
+  const i=Math.round((sel-days[0].d)/DAY), o=days[i], t=T[o.t], D=new Date(sel);
+  $("name").textContent=t[0];
+  let k=1; while(termOf(sel+k*DAY)===o.t) k++;
+  const dateText=year+"년 "+(D.getUTCMonth()+1)+"월 "+D.getUTCDate()+"일 "+"일월화수목금토"[D.getUTCDay()]+"요일";
+  $("date").textContent=(sel===today?"오늘, ":"")+dateText+" · "+T[(o.t+1)%24][0]+"까지 "+k+"일";
+  $("gloss").textContent=t[2];
+  $("custom").textContent=t[3];
+  const m=Math.round(o.len);
+  const len=Math.floor(m/60)+"시간 "+m%60+"분";
+  $("len").textContent=len;
+  $("rise").textContent=clock(o.rise);
+  $("set").textContent=clock(o.set);
+  const s=Math.round((o.len-light(sel-DAY,city).len)*60), a=Math.abs(s);
+  $("diff").textContent=a<1?"같음":(a>=60?Math.floor(a/60)+"분 ":"")+(a%60?a%60+"초 ":"")+(s>0?"길어짐":"짧아짐");
+  $("top").style.backgroundColor="var(--"+SEASONS[Math.floor(o.t/6)][1]+")";
+  const ch=$("chart");
+  ch.setAttribute("aria-valuenow",i+1);
+  ch.setAttribute("aria-valuetext",dateText+", "+t[0]+", 낮 "+len);
+  for(let n=0;n<24;n++) $("t"+n).setAttribute("aria-current",n===o.t);
+  draw();
+}
+
+let geo={x:0,w:1};
+function draw(){
+  const cv=$("cv"), r=$("chart").getBoundingClientRect(), q=window.devicePixelRatio||1;
+  const W=r.width,H=r.height; if(!W||!H) return;
+  if(cv.width!==Math.round(W*q)||cv.height!==Math.round(H*q)){cv.width=Math.round(W*q);cv.height=Math.round(H*q);}
+  const c=cv.getContext("2d");
+  c.setTransform(q,0,0,q,0,0); c.clearRect(0,0,W,H);
+  const pad=Math.max(20,Math.min(72,W*.045)), left=pad+38, w=W-left-pad, top=24, h=H-top-30;
+  geo={x:left,w};
+  const y=m=>top+(m-300)/(1200-300)*h, step=w/days.length;
+  const font=getComputedStyle(document.body).fontFamily;
+  c.font="600 14px "+font; c.fillStyle="#14212b"; c.textBaseline="middle";
+  [6,9,12,15,18].forEach(n=>{
+    c.fillText(n+"시",pad,y(n*60));
+    c.globalAlpha=.22; c.fillRect(left,y(n*60),w,1); c.globalAlpha=1;
+  });
+  const cur=days[Math.round((sel-days[0].d)/DAY)];
+  // 선택한 날과 이어진 같은 절기만 진하게
+  const near=o=>o.t===cur.t&&Math.abs(o.d-cur.d)<20*DAY;
+  const bw=Math.max(step*.62,.6);
+  days.forEach((o,i)=>{
+    const mid=(o.rise+o.set)/2, half=o.len/2*grow;
+    c.globalAlpha=near(o)?1:.36;
+    c.fillRect(left+i*step+(step-bw)/2,y(mid-half),bw,y(mid+half)-y(mid-half));
+  });
+  c.globalAlpha=1;
+  // 월
+  c.textBaseline="alphabetic";
+  const every=w<520?2:1;
+  for(let m=0;m<12;m+=every){
+    const i=(Date.UTC(year,m,1)-days[0].d)/DAY;
+    c.fillText((m+1)+"월",left+i*step,H-8);
+  }
+  // 오늘 표시
+  if(new Date(today).getUTCFullYear()===year&&today!==sel){
+    const i=(today-days[0].d)/DAY, x=left+(i+.5)*step, o=days[i];
+    c.beginPath();c.arc(x,y(o.rise)-8,4,0,7);c.fill();
+    c.textAlign=x>W-70?"right":"left";
+    c.fillText("오늘",x+(x>W-70?-9:9),y(o.rise)-4);
+    c.textAlign="left";
+  }
+  // 선택한 날
+  const si=(sel-days[0].d)/DAY, sx=left+(si+.5)*step;
+  c.fillStyle="#c3240f";
+  c.fillRect(sx-1.5,top-10,3,h+12);
+  c.beginPath();c.arc(sx,top-10,7,0,7);c.fill();
+}
+
+function go(day){
+  const y=new Date(day).getUTCFullYear();
+  if(y!==year) build(y);
+  sel=day; render();
+}
+
+// 목록 만들기
+SEASONS.forEach((s,n)=>{
+  const sec=document.createElement("section");
+  sec.className="season"; sec.style.background="var(--"+s[1]+")";
+  sec.innerHTML="<h2>"+s[0]+"</h2><ul class='terms'>"+T.slice(n*6,n*6+6).map((t,i)=>
+    "<li><button type='button' id='t"+(n*6+i)+"'><time></time><b>"+t[0]+"</b><i lang='zh-Hant'>"+t[1]+"</i><span>"+t[2]+"</span></button></li>").join("")+"</ul>";
+  $("terms").appendChild(sec);
+});
+$("terms").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  go(+b.dataset.day);
+  $("top").scrollIntoView();
+  $("chart").focus({preventScroll:true});
+});
+
+// 지역, 연도
+CITIES.forEach((c,i)=>$("city").add(new Option(c[0],i)));
+$("city").addEventListener("change",e=>{city=CITIES[e.target.value];build(year);render();});
+function shift(n){
+  const D=new Date(sel), m=D.getUTCMonth(), y=year+n;
+  const last=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+  go(Date.UTC(y,m,Math.min(D.getUTCDate(),last)));
+}
+$("prev").addEventListener("click",()=>shift(-1));
+$("next").addEventListener("click",()=>shift(1));
+$("today").addEventListener("click",()=>{today=todayKST();go(today);});
+
+// 차트 조작
+const ch=$("chart"); let drag=false;
+function pick(e){
+  const x=e.clientX-ch.getBoundingClientRect().left-geo.x;
+  const i=Math.max(0,Math.min(days.length-1,Math.floor(x/geo.w*days.length)));
+  if(days[i].d!==sel){sel=days[i].d;render();}
+}
+ch.addEventListener("pointerdown",e=>{drag=true;ch.setPointerCapture(e.pointerId);pick(e);});
+ch.addEventListener("pointermove",e=>{if(drag)pick(e);});
+["pointerup","pointercancel"].forEach(n=>ch.addEventListener(n,()=>drag=false));
+ch.addEventListener("keydown",e=>{
+  const mv={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,PageDown:-15,PageUp:15}[e.key];
+  let d=mv?sel+mv*DAY:e.key==="Home"?days[0].d:e.key==="End"?days[days.length-1].d:null;
+  if(d===null) return;
+  e.preventDefault(); go(d);
+});
+
+build(new Date(today).getUTCFullYear());
+render();
+if("ResizeObserver" in window) new ResizeObserver(draw).observe(ch);
+else addEventListener("resize",draw);
+
+// 처음 한 번, 정오에서 낮이 펼쳐짐
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+  const t0=performance.now();
+  (function f(){
+    const p=Math.min(1,(performance.now()-t0)/900);
+    grow=1-Math.pow(1-p,3); draw();
+    if(p<1) requestAnimationFrame(f);
+  })();
+}
+})();
+</script>
+</body>
+</html>
